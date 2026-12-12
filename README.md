@@ -21,6 +21,11 @@ Les questions du module « Lire une URL » sont dans `src/data/url-questions.js`
 - `pick` : l'URL est découpée en morceaux ; ceux avec une clé `c` sont cliquables, `c: true` marque le vrai domaine ;
 - `safe-or-trap` : un contexte, une URL et la réponse attendue (`safe` ou `trap`).
 
+Celles du module « Repérer un e-mail suspect » sont dans `src/data/email-questions.js` (format décrit en tête du fichier) :
+
+- `spot` : un e-mail dont certains morceaux sont des zones cliquables ; `zones` dit pour chacune si c'est un vrai indice ou un leurre, et pourquoi ;
+- `verdict` : un e-mail entier et la réponse attendue (`phish` ou `legit`).
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.

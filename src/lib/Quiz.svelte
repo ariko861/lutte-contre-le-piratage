@@ -1,13 +1,22 @@
 <script>
   import DomainPick from './url/DomainPick.svelte'
   import SafeOrTrap from './url/SafeOrTrap.svelte'
+  import SpotClues from './email/SpotClues.svelte'
+  import EmailVerdict from './email/EmailVerdict.svelte'
 
   // 100 points par bonne réponse, +25 par bonne réponse d'affilée (bonus max 100).
+  // Une réponse partielle (fraction entre 0 et 1) rapporte sa part des 100 points, sans bonus,
+  // et casse la série.
   const BASE = 100
   const STREAK_STEP = 25
   const STREAK_MAX = 100
 
-  const components = { pick: DomainPick, 'safe-or-trap': SafeOrTrap }
+  const components = {
+    pick: DomainPick,
+    'safe-or-trap': SafeOrTrap,
+    spot: SpotClues,
+    verdict: EmailVerdict,
+  }
 
   let { questions, onfinish } = $props()
 
@@ -23,18 +32,20 @@
   let Current = $derived(components[question.type])
   let isLast = $derived(index === questions.length - 1)
 
-  function onanswer(correct) {
+  // result : true / false, ou une fraction entre 0 et 1.
+  function onanswer(result) {
+    const ratio = Number(result)
     answered = true
-    lastCorrect = correct
-    if (correct) {
+    lastCorrect = ratio === 1
+    if (lastCorrect) {
       lastPoints = BASE + Math.min(streak * STREAK_STEP, STREAK_MAX)
-      score += lastPoints
       streak += 1
       correctCount += 1
     } else {
-      lastPoints = 0
+      lastPoints = Math.round(BASE * ratio)
       streak = 0
     }
+    score += lastPoints
   }
 
   function next() {
@@ -63,9 +74,9 @@
 
   <div aria-live="polite">
     {#if answered}
-      <div class="feedback" class:ok={lastCorrect}>
+      <div class="feedback" class:ok={lastCorrect} class:partial={!lastCorrect && lastPoints > 0}>
         <p class="verdict">
-          {#if lastCorrect}Bien vu ! +{lastPoints} pts{:else}Raté…{/if}
+          {#if lastCorrect}Bien vu ! +{lastPoints} pts{:else if lastPoints}Presque ! +{lastPoints} pts{:else}Raté…{/if}
         </p>
         <p>{question.explanation}</p>
         <button class="btn" onclick={next}>
@@ -106,6 +117,10 @@
   .feedback.ok {
     border-color: var(--good);
     background: var(--good-soft);
+  }
+  .feedback.partial {
+    border-color: var(--warn);
+    background: var(--accent-soft);
   }
   .verdict {
     margin-top: 0;

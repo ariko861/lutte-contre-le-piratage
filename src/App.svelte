@@ -1,27 +1,53 @@
 <script>
-  import Lesson from './lib/url/Lesson.svelte'
+  import UrlLesson from './lib/url/Lesson.svelte'
+  import EmailLesson from './lib/email/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { urlQuestions } from './data/url-questions.js'
+  import { emailQuestions } from './data/email-questions.js'
 
-  const BEST_KEY = 'lcp.best.url'
+  const modules = [
+    {
+      id: 'url',
+      title: '🔗 Lire une URL',
+      desc: 'Repère le vrai propriétaire d’un site, même quand l’adresse est déguisée.',
+      Lesson: UrlLesson,
+      questions: urlQuestions,
+    },
+    {
+      id: 'email',
+      title: '✉️ Repérer un e-mail suspect',
+      desc: 'Expéditeur, liens, urgence : trouve les indices d’un e-mail piégé.',
+      Lesson: EmailLesson,
+      questions: emailQuestions,
+    },
+  ]
+
+  const bestKey = (m) => `lcp.best.${m.id}`
 
   let screen = $state('home') // home | lesson | quiz | results
+  let current = $state(modules[0])
   let result = $state(null)
-  let best = $state(Number(localStorage.getItem(BEST_KEY)) || 0)
+  let best = $state(Object.fromEntries(modules.map((m) => [m.id, Number(localStorage.getItem(bestKey(m))) || 0])))
   let newRecord = $state(false)
   let run = $state(0) // change à chaque partie pour réinitialiser le quiz
 
   function finish(r) {
     result = r
-    newRecord = r.score > best
+    newRecord = r.score > best[current.id]
     if (newRecord) {
-      best = r.score
-      localStorage.setItem(BEST_KEY, String(best))
+      best[current.id] = r.score
+      localStorage.setItem(bestKey(current), String(r.score))
     }
     screen = 'results'
   }
 
-  function play() {
+  function lesson(m) {
+    current = m
+    screen = 'lesson'
+  }
+
+  function play(m = current) {
+    current = m
     run += 1
     screen = 'quiz'
   }
@@ -30,7 +56,7 @@
     const ratio = r.correct / r.total
     if (ratio === 1) return 'Sans faute ! Les pirates vont devoir se lever tôt.'
     if (ratio >= 0.75) return 'Très bon réflexe. Relis les explications des questions ratées.'
-    if (ratio >= 0.5) return 'Pas mal ! Revois la règle d’or et retente ta chance.'
+    if (ratio >= 0.5) return 'Pas mal ! Revois la leçon et retente ta chance.'
     return 'Les pièges sont bien cachés. Relis la leçon, puis réessaie.'
   }
 </script>
@@ -47,42 +73,39 @@
     </section>
 
     <div class="modules">
-      <article class="card module">
-        <h2>🔗 Lire une URL</h2>
-        <p>Repère le vrai propriétaire d’un site, même quand l’adresse est déguisée.</p>
-        {#if best}<p class="best">Meilleur score : <strong>{best} pts</strong></p>{/if}
-        <div class="actions">
-          <button class="btn ghost" onclick={() => (screen = 'lesson')}>Leçon</button>
-          <button class="btn" onclick={play}>Jouer</button>
-        </div>
-      </article>
+      {#each modules as m}
+        <article class="card module">
+          <h2>{m.title}</h2>
+          <p>{m.desc}</p>
+          {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
+          <div class="actions">
+            <button class="btn ghost" onclick={() => lesson(m)}>Leçon</button>
+            <button class="btn" onclick={() => play(m)}>Jouer</button>
+          </div>
+        </article>
+      {/each}
       <article class="card module soon">
         <h2>🌐 Comment fonctionne internet</h2>
         <p>Adresses IP, DNS, HTTPS : ce qui se passe quand tu ouvres une page.</p>
         <p class="badge">Bientôt</p>
       </article>
-      <article class="card module soon">
-        <h2>✉️ Repérer un e-mail suspect</h2>
-        <p>Expéditeur, liens, urgence : trouve les indices d’un e-mail piégé.</p>
-        <p class="badge">Bientôt</p>
-      </article>
     </div>
   {:else if screen === 'lesson'}
-    <Lesson onstart={play} onback={() => (screen = 'home')} />
+    <current.Lesson onstart={() => play()} onback={() => (screen = 'home')} />
   {:else if screen === 'quiz'}
     {#key run}
-      <Quiz questions={urlQuestions} onfinish={finish} />
+      <Quiz questions={current.questions} onfinish={finish} />
     {/key}
   {:else if screen === 'results'}
     <section class="card results">
-      <h2>Résultat</h2>
+      <h2>Résultat : {current.title}</h2>
       <p class="big">{result.score} pts</p>
       <p>{result.correct} bonne{result.correct > 1 ? 's' : ''} réponse{result.correct > 1 ? 's' : ''} sur {result.total}</p>
       {#if newRecord}<p class="record">🏆 Nouveau record !</p>{/if}
       <p>{message(result)}</p>
       <div class="actions">
         <button class="btn ghost" onclick={() => (screen = 'lesson')}>Revoir la leçon</button>
-        <button class="btn" onclick={play}>Rejouer</button>
+        <button class="btn" onclick={() => play()}>Rejouer</button>
       </div>
     </section>
   {/if}
