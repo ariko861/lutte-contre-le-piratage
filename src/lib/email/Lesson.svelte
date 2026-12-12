@@ -31,6 +31,19 @@
     <p class="note">En Belgique, tu peux transférer un e-mail suspect à <strong>suspect@safeonweb.be</strong>.</p>
   </div>
 
+  <div class="clicked">
+    <h3>Et si j’ai cliqué ?</h3>
+    <p>Pas de panique : en général, ouvrir la page ne suffit pas à pirater ton appareil, tant que ton navigateur et ton système sont à jour. Le vrai danger, c’est ce que la page te pousse à faire ensuite :</p>
+    <ul>
+      <li>taper un mot de passe, un code ou tes données bancaires ;</li>
+      <li>ouvrir un fichier qu’elle t’a fait télécharger ;</li>
+      <li>cliquer sur « Autoriser les notifications » ;</li>
+      <li>suivre des instructions pour « prouver que tu n’es pas un robot », comme copier-coller une commande sur ton ordinateur.</li>
+    </ul>
+    <p>Le clic n’est pas sans effet pour autant : le lien contient souvent un code qui t’identifie. En cliquant, tu confirmes à l’escroc que ton adresse est active et que tu mords à l’hameçon. Attends-toi à recevoir d’autres arnaques.</p>
+    <p class="note">Aller voir la page peut même t’apprendre quelque chose : une fausse page de connexion confirme l’arnaque. Si tu le fais, regarde sans rien taper ni télécharger, puis ferme l’onglet.</p>
+  </div>
+
   <div class="actions">
     <button class="btn ghost" onclick={onback}>← Retour</button>
     <button class="btn" onclick={onstart}>Je suis prêt·e, au quiz !</button>
@@ -58,4 +71,12 @@
   }
   .rule h3 { margin-top: 0; }
   .note { margin-bottom: 0; }
+  .clicked {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+  }
+  .clicked h3 { margin-top: 0; }
+  .clicked ul { padding-left: 1.25rem; }
+  .clicked .note { color: var(--muted); }
 </style>
