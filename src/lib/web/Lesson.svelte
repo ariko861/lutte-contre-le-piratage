@@ -2,6 +2,7 @@
   // Leçon courte avant le quiz : ce qu'est un serveur, le trajet d'une page web,
   // et ce que protège HTTPS.
   import ServerDialog from './ServerDialog.svelte'
+  import Steps from '../Steps.svelte'
 
   let { onstart, onback } = $props()
 
@@ -20,19 +21,15 @@
   ]
 </script>
 
-<section class="card">
-  <h2>Comment fonctionne internet</h2>
-
-  <h3>Un serveur, c’est quoi ?</h3>
-  <p>Un <strong>serveur</strong> est un ordinateur allumé jour et nuit, souvent rangé avec des milliers d’autres dans un centre de données. Son travail : attendre des questions et y répondre. Ton téléphone ou ton ordinateur, lui, est le <strong>client</strong> : c’est lui qui pose la question. Ouvrir un site, consulter tes e-mails, regarder la météo : à chaque fois, ton appareil interroge un serveur et affiche sa réponse.</p>
-
+{#snippet server()}
+  <p>Un <strong>serveur</strong> est un ordinateur allumé jour et nuit, souvent rangé avec des milliers d’autres dans un centre de données. Son travail : attendre des questions et y répondre.</p>
+  <p>Ton téléphone ou ton ordinateur, lui, est le <strong>client</strong> : c’est lui qui pose la question. Ouvrir un site, consulter tes e-mails, regarder la météo : à chaque fois, ton appareil interroge un serveur et affiche sa réponse.</p>
   <ServerDialog />
-
   <p class="note">Une appli n’est souvent qu’une fenêtre : tes e-mails, tes messages, tes photos en ligne sont rangés sur le serveur, pas dans ton téléphone. Celui qui possède le serveur garde donc tes données.</p>
+{/snippet}
 
-  <h3>Le voyage d’une page web</h3>
+{#snippet trip()}
   <p>Mais comment ta question trouve-t-elle le bon serveur ? Voici le trajet.</p>
-
   <ol class="journey">
     {#each journey as s}
       <li>
@@ -41,10 +38,10 @@
       </li>
     {/each}
   </ol>
+{/snippet}
 
-  <h3>Le « s » de https et le cadenas 🔒</h3>
+{#snippet https()}
   <p>Avec <code>https://</code>, ce que tu échanges avec le site est <strong>chiffré</strong> : les intermédiaires voient passer une enveloppe fermée. Avec <code>http://</code>, c’est une carte postale que tout le monde peut lire.</p>
-
   <table>
     <caption>Sur un Wi-Fi public, qu’est-ce que le réseau peut voir ?</caption>
     <thead>
@@ -60,19 +57,27 @@
       {/each}
     </tbody>
   </table>
+{/snippet}
 
+{#snippet remember()}
   <div class="rule">
-    <h3>À retenir</h3>
     <p>Le cadenas veut dire <strong>« conversation chiffrée »</strong>, pas <strong>« site honnête »</strong> : un site d’arnaque peut avoir le sien en quelques minutes.</p>
     <p>Ne tape jamais un mot de passe sur un site en <code>http://</code>, et si le navigateur affiche <strong>« Votre connexion n’est pas privée »</strong>, ne continue pas.</p>
-    <p class="note">Ton adresse IP n’est pas un secret : un message qui te l’affiche en disant « vous êtes piraté » est une arnaque.</p>
   </div>
+  <p class="note">Ton adresse IP n’est pas un secret : un message qui te l’affiche en disant « vous êtes piraté » est une arnaque.</p>
+{/snippet}
 
-  <div class="actions">
-    <button class="btn ghost" onclick={onback}>← Retour</button>
-    <button class="btn" onclick={onstart}>Je suis prêt·e, au quiz !</button>
-  </div>
-</section>
+<Steps
+  title="Comment fonctionne internet"
+  steps={[
+    { title: 'Un serveur, c’est quoi ?', body: server },
+    { title: 'Le voyage d’une page web', body: trip },
+    { title: 'Le « s » de https et le cadenas 🔒', body: https },
+    { title: 'À retenir', body: remember },
+  ]}
+  {onstart}
+  {onback}
+/>
 
 <style>
   .journey {
@@ -88,7 +93,6 @@
     gap: 0.5rem;
   }
   .icon { font-size: 1.4rem; }
-  h3 { margin: 0.5rem 0 0; }
   table {
     border-collapse: collapse;
     width: 100%;
@@ -117,6 +121,7 @@
     border-radius: 12px;
     background: var(--accent-soft);
   }
-  .rule h3 { margin-top: 0; }
-  .note { color: var(--muted); margin-bottom: 0; }
+  .rule p:first-child { margin-top: 0; }
+  .rule p:last-child { margin-bottom: 0; }
+  .note { color: var(--muted); margin: 0; }
 </style>

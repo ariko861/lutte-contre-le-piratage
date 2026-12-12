@@ -1,6 +1,7 @@
 <script>
   // Leçon courte avant le quiz : modèle décentralisé (e-mail) contre centralisé (WhatsApp).
   import Network from './Network.svelte'
+  import Steps from '../Steps.svelte'
 
   let { onstart, onback } = $props()
 
@@ -26,24 +27,24 @@
   ]
 </script>
 
-<section class="card">
-  <h2>Centralisation : qui tient les clés ?</h2>
+{#snippet models()}
   <p>Tes messages sont rangés sur des serveurs. Mais à qui appartiennent ces serveurs, et peux-tu en changer ? Deux modèles s’opposent.</p>
-
   <div class="models">
     <figure>
-      <h3>✉️ L’e-mail : chacun son fournisseur</h3>
+      <h4>✉️ L’e-mail : chacun son fournisseur</h4>
       <Network {...email} label="Quatre fournisseurs d’e-mail reliés entre eux, chacun avec ses utilisateurs." />
       <figcaption>Chaque fournisseur a ses serveurs, et tous se parlent, car ils suivent les mêmes règles publiques (un <strong>standard ouvert</strong>). Camille, chez Gmail, écrit sans problème à Ali, chez Proton. C’est comme le téléphone : un client Proximus peut appeler un client Orange.</figcaption>
     </figure>
     <figure>
-      <h3>💬 WhatsApp : tout le monde chez Meta</h3>
+      <h4>💬 WhatsApp : tout le monde chez Meta</h4>
       <Network {...whatsapp} label="Un seul serveur, celui de Meta, auquel tous les utilisateurs sont reliés." />
       <figcaption>Pour s’écrire sur WhatsApp, il faut que les deux personnes aient un compte chez <strong>Meta</strong>, l’entreprise de Facebook. Tous les messages passent par ses serveurs, et une autre appli ne peut pas s’y brancher librement.</figcaption>
     </figure>
   </div>
+{/snippet}
 
-  <h3>Quels problèmes ?</h3>
+{#snippet issues()}
+  <p>Quand tout le monde dépend d’une seule entreprise :</p>
   <ul class="problems">
     {#each problems as p}
       <li>
@@ -52,23 +53,35 @@
       </li>
     {/each}
   </ul>
+{/snippet}
 
-  <p class="note">L’e-mail n’est pas parfait : Gmail et Outlook en gèrent une grande partie. Mais tu peux changer de fournisseur sans perdre personne. Il existe aussi des messageries qui fonctionnent comme l’e-mail, par exemple Matrix (l’appli Element), que l’État français utilise pour sa messagerie Tchap. Signal, lui, est centralisé comme WhatsApp, mais géré par une fondation sans but lucratif.</p>
+{#snippet alternatives()}
+  <p>L’e-mail n’est pas parfait : Gmail et Outlook en gèrent une grande partie. Mais tu peux changer de fournisseur sans perdre personne.</p>
+  <p>Il existe aussi des messageries qui fonctionnent comme l’e-mail, par exemple Matrix (l’appli Element), que l’État français utilise pour sa messagerie Tchap.</p>
+  <p class="note">Signal, lui, est centralisé comme WhatsApp, mais géré par une fondation sans but lucratif.</p>
+{/snippet}
 
+{#snippet questions()}
   <div class="rule">
-    <h3>Les bonnes questions avant d’adopter un service</h3>
     <ul>
       <li>Puis-je partir sans perdre mes contacts et mes données ?</li>
       <li>Qui fixe les règles, et peuvent-elles changer du jour au lendemain ?</li>
       <li>Que se passe-t-il si ce service tombe en panne, ou disparaît ?</li>
     </ul>
   </div>
+{/snippet}
 
-  <div class="actions">
-    <button class="btn ghost" onclick={onback}>← Retour</button>
-    <button class="btn" onclick={onstart}>Je suis prêt·e, au quiz !</button>
-  </div>
-</section>
+<Steps
+  title="Centralisation : qui tient les clés ?"
+  steps={[
+    { title: 'Deux modèles', body: models },
+    { title: 'Quels problèmes ?', body: issues },
+    { title: 'Et les alternatives ?', body: alternatives },
+    { title: 'Les bonnes questions avant d’adopter un service', body: questions },
+  ]}
+  {onstart}
+  {onback}
+/>
 
 <style>
   .models {
@@ -86,9 +99,8 @@
     border-radius: 12px;
     background: var(--bg);
   }
-  figure h3 { margin: 0; font-size: 1.05rem; }
+  figure h4 { margin: 0; font-size: 1.05rem; }
   figcaption { font-size: 0.95rem; }
-  h3 { margin: 0.5rem 0 0; }
   .problems {
     list-style: none;
     padding: 0;
@@ -102,12 +114,11 @@
     gap: 0.5rem;
   }
   .icon { font-size: 1.4rem; }
-  .note { color: var(--muted); }
+  .note { color: var(--muted); margin: 0; }
   .rule {
     padding: 1rem 1.25rem;
     border-radius: 12px;
     background: var(--accent-soft);
   }
-  .rule h3 { margin-top: 0; }
-  .rule ul { margin-bottom: 0; padding-left: 1.25rem; }
+  .rule ul { margin: 0; padding-left: 1.25rem; }
 </style>
