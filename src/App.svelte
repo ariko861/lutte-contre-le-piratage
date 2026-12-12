@@ -4,12 +4,14 @@
   import WebLesson from './lib/web/Lesson.svelte'
   import CentralLesson from './lib/central/Lesson.svelte'
   import IaLesson from './lib/ia/Lesson.svelte'
+  import DonneesLesson from './lib/donnees/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { urlQuestions } from './data/url-questions.js'
   import { emailQuestions } from './data/email-questions.js'
   import { webQuestions } from './data/web-questions.js'
   import { centralQuestions } from './data/central-questions.js'
   import { iaQuestions } from './data/ia-questions.js'
+  import { donneesQuestions } from './data/donnees-questions.js'
 
   const modules = [
     {
@@ -46,6 +48,13 @@
       desc: 'Ce que l’intelligence artificielle change aux arnaques, et ce qu’elle ne change pas.',
       Lesson: IaLesson,
       questions: iaQuestions,
+    },
+    {
+      id: 'donnees',
+      title: '🔌 L’IA, tes fichiers et tes e-mails',
+      desc: 'Claude Code, connecteurs : ce qui part sur des serveurs, et ce qu’on peut en faire.',
+      Lesson: DonneesLesson,
+      questions: donneesQuestions,
     },
   ]
 

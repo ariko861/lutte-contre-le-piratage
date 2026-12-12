@@ -38,6 +38,8 @@ Celles du module « Centralisation » sont dans `src/data/central-questions.js` 
 
 Celles du module « Et l'IA dans tout ça ? » sont dans `src/data/ia-questions.js` ; elles réutilisent les types `choice`, `sort` et `pick`.
 
+Celles du module « L'IA, tes fichiers et tes e-mails » sont dans `src/data/donnees-questions.js` ; elles réutilisent les types `choice` et `sort`.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.
