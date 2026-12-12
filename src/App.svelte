@@ -1,9 +1,11 @@
 <script>
   import UrlLesson from './lib/url/Lesson.svelte'
   import EmailLesson from './lib/email/Lesson.svelte'
+  import WebLesson from './lib/web/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { urlQuestions } from './data/url-questions.js'
   import { emailQuestions } from './data/email-questions.js'
+  import { webQuestions } from './data/web-questions.js'
 
   const modules = [
     {
@@ -19,6 +21,13 @@
       desc: 'Expéditeur, liens, urgence : trouve les indices d’un e-mail piégé.',
       Lesson: EmailLesson,
       questions: emailQuestions,
+    },
+    {
+      id: 'web',
+      title: '🌐 Comment fonctionne internet',
+      desc: 'Adresses IP, DNS, HTTPS : ce qui se passe quand tu ouvres une page.',
+      Lesson: WebLesson,
+      questions: webQuestions,
     },
   ]
 
@@ -84,11 +93,6 @@
           </div>
         </article>
       {/each}
-      <article class="card module soon">
-        <h2>🌐 Comment fonctionne internet</h2>
-        <p>Adresses IP, DNS, HTTPS : ce qui se passe quand tu ouvres une page.</p>
-        <p class="badge">Bientôt</p>
-      </article>
     </div>
   {:else if screen === 'lesson'}
     <current.Lesson onstart={() => play()} onback={() => (screen = 'home')} />
@@ -143,16 +147,6 @@
   .module h2 { font-size: 1.2rem; margin: 0; }
   .module p { margin: 0; }
   .module .actions { margin-top: auto; }
-  .soon { opacity: 0.6; }
-  .badge {
-    margin-top: auto !important;
-    align-self: flex-start;
-    font-size: 0.85rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    background: var(--line);
-  }
   .best { color: var(--muted); }
   .results { text-align: center; align-items: center; }
   .big {

@@ -3,6 +3,8 @@
   import SafeOrTrap from './url/SafeOrTrap.svelte'
   import SpotClues from './email/SpotClues.svelte'
   import EmailVerdict from './email/EmailVerdict.svelte'
+  import Order from './web/Order.svelte'
+  import Choice from './web/Choice.svelte'
 
   // 100 points par bonne réponse, +25 par bonne réponse d'affilée (bonus max 100).
   // Une réponse partielle (fraction entre 0 et 1) rapporte sa part des 100 points, sans bonus,
@@ -16,6 +18,8 @@
     'safe-or-trap': SafeOrTrap,
     spot: SpotClues,
     verdict: EmailVerdict,
+    order: Order,
+    choice: Choice,
   }
 
   let { questions, onfinish } = $props()

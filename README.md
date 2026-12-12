@@ -26,6 +26,11 @@ Celles du module « Repérer un e-mail suspect » sont dans `src/data/email-ques
 - `spot` : un e-mail dont certains morceaux sont des zones cliquables ; `zones` dit pour chacune si c'est un vrai indice ou un leurre, et pourquoi ;
 - `verdict` : un e-mail entier et la réponse attendue (`phish` ou `legit`).
 
+Celles du module « Comment fonctionne internet » sont dans `src/data/web-questions.js` :
+
+- `order` : des étapes, écrites dans le bon ordre ; le jeu les mélange ;
+- `choice` : une question à choix multiple, avec un contexte facultatif ; la bonne option a `ok: true`.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.
