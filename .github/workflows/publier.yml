@@ -1,0 +1,66 @@
+# Pull request : construit et vérifie le site (rien n'est publié).
+# Push sur main (dont la fusion d'une pull request) : construit, vérifie, puis publie sur le serveur.
+#
+# Secrets à créer dans Settings → Secrets and variables → Actions :
+#   DEPLOY_HOST         nom ou IP du serveur
+#   DEPLOY_PORT         port SSH du serveur
+#   DEPLOY_SSH_KEY      clé privée SSH dédiée au déploiement
+#   DEPLOY_KNOWN_HOSTS  empreinte du serveur (sortie de ssh-keyscan, vérifiée)
+# Côté serveur, la clé est limitée par rrsync au dossier du site : la destination « ./ »
+# désigne ce dossier.
+name: Publier
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Une seule publication à la fois ; une publication en cours n'est jamais interrompue.
+concurrency:
+  group: publier-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Construire et vérifier
+        if: github.event_name == 'pull_request'
+        run: ./deploy.sh --verifier
+
+      - name: Préparer la connexion SSH
+        if: github.event_name != 'pull_request'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host serveur\n  HostName %s\n  Port %s\n  User ubuntu\n  IdentityFile ~/.ssh/id_ed25519\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n' \
+            "$DEPLOY_HOST" "$DEPLOY_PORT" > ~/.ssh/config
+
+      - name: Construire, vérifier et publier
+        if: github.event_name != 'pull_request'
+        env:
+          DEPLOY_DEST: "serveur:./"
+        run: ./deploy.sh
+
+      - name: Effacer la clé SSH
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

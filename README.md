@@ -1,0 +1,26 @@
+# Luttons contre le piratage
+
+Petits jeux pour apprendre au grand public comment fonctionne internet et comment repérer les arnaques en ligne. Site 100 % statique (Svelte 5 + Vite), le meilleur score est gardé dans le navigateur (`localStorage`).
+
+## Développement
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # génère le site dans dist/
+```
+
+## Mise en ligne
+
+Chaque push sur `main` construit, vérifie et publie le site sur le serveur (GitHub Actions, `.github/workflows/publier.yml`). Les pull requests sont seulement vérifiées. À la main : `DEPLOY_DEST=serveur:/chemin/ ./deploy.sh`. Aucun backend n'est nécessaire.
+
+## Ajouter des questions
+
+Les questions du module « Lire une URL » sont dans `src/data/url-questions.js` :
+
+- `pick` : l'URL est découpée en morceaux ; ceux avec une clé `c` sont cliquables, `c: true` marque le vrai domaine ;
+- `safe-or-trap` : un contexte, une URL et la réponse attendue (`safe` ou `trap`).
+
+## Licence
+
+[MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.
