@@ -1,5 +1,8 @@
 <script>
-  // Leçon courte avant le quiz : le trajet d'une page web, et ce que protège HTTPS.
+  // Leçon courte avant le quiz : ce qu'est un serveur, le trajet d'une page web,
+  // et ce que protège HTTPS.
+  import ServerDialog from './ServerDialog.svelte'
+
   let { onstart, onback } = $props()
 
   const journey = [
@@ -18,8 +21,17 @@
 </script>
 
 <section class="card">
-  <h2>Le voyage d’une page web</h2>
-  <p>Ouvrir une page, c’est envoyer une demande à un ordinateur lointain (un <strong>serveur</strong>) et attendre sa réponse. Voici le trajet.</p>
+  <h2>Comment fonctionne internet</h2>
+
+  <h3>Un serveur, c’est quoi ?</h3>
+  <p>Un <strong>serveur</strong> est un ordinateur allumé jour et nuit, souvent rangé avec des milliers d’autres dans un centre de données. Son travail : attendre des questions et y répondre. Ton téléphone ou ton ordinateur, lui, est le <strong>client</strong> : c’est lui qui pose la question. Ouvrir un site, consulter tes e-mails, regarder la météo : à chaque fois, ton appareil interroge un serveur et affiche sa réponse.</p>
+
+  <ServerDialog />
+
+  <p class="note">Une appli n’est souvent qu’une fenêtre : tes e-mails, tes messages, tes photos en ligne sont rangés sur le serveur, pas dans ton téléphone. Celui qui possède le serveur garde donc tes données.</p>
+
+  <h3>Le voyage d’une page web</h3>
+  <p>Mais comment ta question trouve-t-elle le bon serveur ? Voici le trajet.</p>
 
   <ol class="journey">
     {#each journey as s}

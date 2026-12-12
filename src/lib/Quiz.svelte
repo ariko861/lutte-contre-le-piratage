@@ -5,6 +5,7 @@
   import EmailVerdict from './email/EmailVerdict.svelte'
   import Order from './web/Order.svelte'
   import Choice from './web/Choice.svelte'
+  import Sort from './central/Sort.svelte'
 
   // 100 points par bonne réponse, +25 par bonne réponse d'affilée (bonus max 100).
   // Une réponse partielle (fraction entre 0 et 1) rapporte sa part des 100 points, sans bonus,
@@ -20,6 +21,7 @@
     verdict: EmailVerdict,
     order: Order,
     choice: Choice,
+    sort: Sort,
   }
 
   let { questions, onfinish } = $props()

@@ -2,10 +2,12 @@
   import UrlLesson from './lib/url/Lesson.svelte'
   import EmailLesson from './lib/email/Lesson.svelte'
   import WebLesson from './lib/web/Lesson.svelte'
+  import CentralLesson from './lib/central/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { urlQuestions } from './data/url-questions.js'
   import { emailQuestions } from './data/email-questions.js'
   import { webQuestions } from './data/web-questions.js'
+  import { centralQuestions } from './data/central-questions.js'
 
   const modules = [
     {
@@ -25,9 +27,16 @@
     {
       id: 'web',
       title: '🌐 Comment fonctionne internet',
-      desc: 'Adresses IP, DNS, HTTPS : ce qui se passe quand tu ouvres une page.',
+      desc: 'Serveurs, DNS, HTTPS : ce qui se passe quand tu ouvres une page.',
       Lesson: WebLesson,
       questions: webQuestions,
+    },
+    {
+      id: 'central',
+      title: '🏢 Centralisation : qui tient les clés ?',
+      desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
+      Lesson: CentralLesson,
+      questions: centralQuestions,
     },
   ]
 

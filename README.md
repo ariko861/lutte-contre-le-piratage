@@ -31,6 +31,11 @@ Celles du module « Comment fonctionne internet » sont dans `src/data/web-quest
 - `order` : des étapes, écrites dans le bon ordre ; le jeu les mélange ;
 - `choice` : une question à choix multiple, avec un contexte facultatif ; la bonne option a `ok: true`.
 
+Celles du module « Centralisation » sont dans `src/data/central-questions.js` :
+
+- `choice` : comme ci-dessus ;
+- `sort` : des éléments à ranger dans des catégories (`bins`) ; chaque élément donne la sienne.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.

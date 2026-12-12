@@ -7,6 +7,30 @@
 export const webQuestions = [
   {
     type: 'choice',
+    prompt: 'Qu’est-ce qu’un serveur ?',
+    options: [
+      { t: 'Une personne du support technique qui répond à tes questions' },
+      { t: 'Un ordinateur allumé en permanence qui répond aux demandes d’autres appareils', ok: true },
+      { t: 'Le câble qui relie ta maison à internet' },
+      { t: 'Un programme qui protège ton ordinateur des virus' },
+    ],
+    explanation:
+      'Un serveur est un ordinateur, souvent dans un centre de données, qui attend des questions (« envoie-moi cette page », « montre-moi mes e-mails ») et y répond. Ton appareil, qui pose la question, est le client.',
+  },
+  {
+    type: 'choice',
+    context: 'Tu lis tes e-mails dans l’appli de ton téléphone.',
+    prompt: 'Où se trouvent tes e-mails ?',
+    options: [
+      { t: 'Uniquement dans ton téléphone' },
+      { t: 'Sur le serveur de ton fournisseur d’e-mail : l’appli va les chercher', ok: true },
+      { t: 'Dans ta box internet' },
+    ],
+    explanation:
+      'Tes e-mails sont rangés sur le serveur de ton fournisseur (Gmail, Outlook…). L’appli lui demande les nouveaux messages et les affiche. C’est pour ça que tu les retrouves sur un autre appareil, et que ce fournisseur y a accès.',
+  },
+  {
+    type: 'choice',
     prompt: 'À quoi sert le DNS ?',
     options: [
       { t: 'À chiffrer ce que tu envoies sur internet' },
