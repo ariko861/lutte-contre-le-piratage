@@ -32,9 +32,19 @@
 
 {#snippet what()}
   <p>Une IA comme ChatGPT est une <strong>machine à statistiques</strong>. On l’a construite en lui faisant « lire » des quantités gigantesques de textes : une bonne partie du web, des livres, des articles…</p>
-  <p>Elle en a retenu quels mots ont l’habitude de se suivre. Quand elle te répond, elle choisit simplement, mot après mot, une suite <strong>probable</strong>. Essaie :</p>
+  <p>Elle en a retenu quels mots ont l’habitude de se suivre, et dans quel contexte. Quand tu lui poses une question, elle ne fait rien d’autre que <strong>continuer le texte</strong> : ta question en est le début, et la réponse, la suite la plus <strong>probable</strong>. Essaie :</p>
   <Predict />
-  <p class="note">Même principe pour les images et les voix : à force d’en voir, la machine apprend à quoi elles ressemblent d’habitude. Elle produit du <strong>vraisemblable</strong>, pas forcément du <strong>vrai</strong> : elle peut inventer un fait, un chiffre ou un numéro de téléphone avec beaucoup d’aplomb.</p>
+{/snippet}
+
+{#snippet how()}
+  <p>Une IA écrit mot par mot, mais chaque mot est choisi en tenant compte de <strong>tout ce qui précède</strong> : ta question, toute la conversation, et ce qu’elle a déjà écrit elle-même. C’est pour ça qu’une longue réponse reste cohérente du début à la fin.</p>
+  <p>Elle a appris <strong>en deux temps</strong> :</p>
+  <ol class="phases">
+    <li><strong>Lire</strong> d’énormes quantités de textes. Elle devient un simple « compléteur de texte », capable de continuer n’importe quoi.</li>
+    <li><strong>Être corrigée</strong> par des humains, qui lui montrent des milliers d’exemples de bonnes réponses et notent les siennes. C’est ce qui en fait un assistant qui répond poliment et de façon organisée, au lieu de continuer ta phrase au hasard.</li>
+  </ol>
+  <p><strong>Est-ce qu’elle comprend ?</strong> Pour bien deviner la suite, elle a dû saisir le sens des mots : elle sait que « voiture » et « auto » sont proches, ou à qui renvoie un « elle » dans une phrase. Les spécialistes débattent pour savoir si on peut appeler ça « comprendre ».</p>
+  <p class="note">Une chose est sûre : elle ne vérifie pas si ce qu’elle dit est vrai. Elle produit du <strong>vraisemblable</strong>, pas forcément du <strong>vrai</strong>, et peut inventer un fait, un chiffre ou un numéro de téléphone avec beaucoup d’aplomb. Les IA qui créent des images ou des voix fonctionnent sur le même principe : à force d’en voir, elles apprennent à quoi elles ressemblent d’habitude.</p>
 {/snippet}
 
 {#snippet unchanged()}
@@ -65,6 +75,7 @@
   title="Et l’IA dans tout ça ?"
   steps={[
     { title: 'L’IA, c’est quoi ?', body: what },
+    { title: 'Comment construit-elle une réponse ?', body: how },
     { title: 'Ce qui ne change pas', body: unchanged },
     { title: 'Ce qui change', body: changed },
     { title: 'Les bons réflexes', body: reflexes },
@@ -87,6 +98,12 @@
     gap: 0.5rem;
   }
   .icon { font-size: 1.4rem; }
+  .phases {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.4rem;
+  }
   .rule {
     padding: 1rem 1.25rem;
     border-radius: 12px;

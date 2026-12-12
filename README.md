@@ -36,6 +36,8 @@ Celles du module « Centralisation » sont dans `src/data/central-questions.js` 
 - `choice` : comme ci-dessus ;
 - `sort` : des éléments à ranger dans des catégories (`bins`) ; chaque élément donne la sienne.
 
+Celles du module « Et l'IA dans tout ça ? » sont dans `src/data/ia-questions.js` ; elles réutilisent les types `choice`, `sort` et `pick`.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.
