@@ -3,11 +3,13 @@
   import EmailLesson from './lib/email/Lesson.svelte'
   import WebLesson from './lib/web/Lesson.svelte'
   import CentralLesson from './lib/central/Lesson.svelte'
+  import IaLesson from './lib/ia/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { urlQuestions } from './data/url-questions.js'
   import { emailQuestions } from './data/email-questions.js'
   import { webQuestions } from './data/web-questions.js'
   import { centralQuestions } from './data/central-questions.js'
+  import { iaQuestions } from './data/ia-questions.js'
 
   const modules = [
     {
@@ -37,6 +39,13 @@
       desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
       Lesson: CentralLesson,
       questions: centralQuestions,
+    },
+    {
+      id: 'ia',
+      title: '🤖 Et l’IA dans tout ça ?',
+      desc: 'Ce que l’intelligence artificielle change aux arnaques, et ce qu’elle ne change pas.',
+      Lesson: IaLesson,
+      questions: iaQuestions,
     },
   ]
 
