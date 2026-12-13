@@ -27,7 +27,7 @@ Une leçon peut donc dépasser le cadre de l'arnaque quand c'est utile pour comp
 ## Technique
 
 - Svelte 5 + Vite, site 100 % statique, sans backend.
-- Un module = une entrée dans `src/App.svelte`, une leçon dans `src/lib/<module>/Lesson.svelte`, ses questions dans `src/data/<module>-questions.js`.
+- Un module = une entrée dans une des sections de `src/App.svelte`, une leçon dans `src/lib/<module>/Lesson.svelte`, ses questions dans `src/data/<module>-questions.js`.
 - Couleurs neutres (variables de `src/app.css`), clair et sombre. Pas de charte graphique d'institution.
 - Plusieurs thèmes (`src/themes.js`, `[data-theme]` dans `src/app.css`) : dans les composants, utiliser les variables (`--radius`, `--radius-sm`, `--font-title`…) plutôt que des valeurs fixes.
 - Typographie française : apostrophe ’, guillemets « » avec espaces.

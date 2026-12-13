@@ -14,50 +14,70 @@
   import { iaQuestions } from './data/ia-questions.js'
   import { donneesQuestions } from './data/donnees-questions.js'
 
-  const modules = [
+  // Les modules de la page d’accueil, rangés par section
+  const sections = [
     {
-      id: 'url',
-      title: '🔗 Lire une URL',
-      desc: 'Repère le vrai propriétaire d’un site, même quand l’adresse est déguisée.',
-      Lesson: UrlLesson,
-      questions: urlQuestions,
+      title: 'L’indispensable pour te protéger',
+      desc: 'Comprendre internet et repérer les pièges les plus courants.',
+      modules: [
+        {
+          id: 'url',
+          title: '🔗 Lire une URL',
+          desc: 'Repère le vrai propriétaire d’un site, même quand l’adresse est déguisée.',
+          Lesson: UrlLesson,
+          questions: urlQuestions,
+        },
+        {
+          id: 'email',
+          title: '✉️ Repérer un e-mail suspect',
+          desc: 'Expéditeur, liens, urgence : trouve les indices d’un e-mail piégé.',
+          Lesson: EmailLesson,
+          questions: emailQuestions,
+        },
+        {
+          id: 'web',
+          title: '🌐 Comment fonctionne internet',
+          desc: 'Serveurs, DNS, HTTPS : ce qui se passe quand tu ouvres une page.',
+          Lesson: WebLesson,
+          questions: webQuestions,
+        },
+      ],
     },
     {
-      id: 'email',
-      title: '✉️ Repérer un e-mail suspect',
-      desc: 'Expéditeur, liens, urgence : trouve les indices d’un e-mail piégé.',
-      Lesson: EmailLesson,
-      questions: emailQuestions,
+      title: 'L’intelligence artificielle',
+      desc: 'Ce qu’est une IA, ce qu’elle change, et ce qu’elle fait de tes données.',
+      modules: [
+        {
+          id: 'ia',
+          title: '🤖 Et l’IA dans tout ça ?',
+          desc: 'Ce que l’intelligence artificielle change aux arnaques, et ce qu’elle ne change pas.',
+          Lesson: IaLesson,
+          questions: iaQuestions,
+        },
+        {
+          id: 'donnees',
+          title: '🔌 L’IA, tes fichiers et tes e-mails',
+          desc: 'Claude Code, connecteurs : ce qui part sur des serveurs, et ce qu’on peut en faire.',
+          Lesson: DonneesLesson,
+          questions: donneesQuestions,
+        },
+      ],
     },
     {
-      id: 'web',
-      title: '🌐 Comment fonctionne internet',
-      desc: 'Serveurs, DNS, HTTPS : ce qui se passe quand tu ouvres une page.',
-      Lesson: WebLesson,
-      questions: webQuestions,
-    },
-    {
-      id: 'central',
-      title: '🏢 Centralisation : qui tient les clés ?',
-      desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
-      Lesson: CentralLesson,
-      questions: centralQuestions,
-    },
-    {
-      id: 'ia',
-      title: '🤖 Et l’IA dans tout ça ?',
-      desc: 'Ce que l’intelligence artificielle change aux arnaques, et ce qu’elle ne change pas.',
-      Lesson: IaLesson,
-      questions: iaQuestions,
-    },
-    {
-      id: 'donnees',
-      title: '🔌 L’IA, tes fichiers et tes e-mails',
-      desc: 'Claude Code, connecteurs : ce qui part sur des serveurs, et ce qu’on peut en faire.',
-      Lesson: DonneesLesson,
-      questions: donneesQuestions,
+      title: 'Qui contrôle nos outils ?',
+      desc: 'Le côté politique du numérique : à qui on confie nos échanges.',
+      modules: [
+        {
+          id: 'central',
+          title: '🏢 Centralisation : qui tient les clés ?',
+          desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
+          Lesson: CentralLesson,
+          questions: centralQuestions,
+        },
+      ],
     },
   ]
+  const modules = sections.flatMap((s) => s.modules)
 
   let theme = $state(savedTheme())
   applyTheme(theme)
@@ -118,19 +138,25 @@
       <p>Des petits jeux pour comprendre comment fonctionne internet et repérer les arnaques avant qu’il ne soit trop tard.</p>
     </section>
 
-    <div class="modules">
-      {#each modules as m}
-        <article class="card module">
-          <h2>{m.title}</h2>
-          <p>{m.desc}</p>
-          {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
-          <div class="actions">
-            <button class="btn ghost" onclick={() => lesson(m)}>Leçon</button>
-            <button class="btn" onclick={() => play(m)}>Jouer</button>
-          </div>
-        </article>
-      {/each}
-    </div>
+    {#each sections as s}
+      <section class="section">
+        <h2>{s.title}</h2>
+        <p class="section-desc">{s.desc}</p>
+        <div class="modules">
+          {#each s.modules as m}
+            <article class="card module">
+              <h3>{m.title}</h3>
+              <p>{m.desc}</p>
+              {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
+              <div class="actions">
+                <button class="btn ghost" onclick={() => lesson(m)}>Leçon</button>
+                <button class="btn" onclick={() => play(m)}>Jouer</button>
+              </div>
+            </article>
+          {/each}
+        </div>
+      </section>
+    {/each}
   {:else if screen === 'lesson'}
     <current.Lesson onstart={() => play()} onback={() => (screen = 'home')} />
   {:else if screen === 'quiz'}
@@ -195,13 +221,16 @@
     font-size: 1.1rem;
     margin-top: 0;
   }
+  .section { margin-top: 2.5rem; }
+  .section > h2 { font-size: 1.5rem; margin: 0; }
+  .section-desc { color: var(--muted); margin: 0.25rem 0 0; }
   .modules {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 1rem;
   }
-  .module h2 { font-size: 1.2rem; margin: 0; }
+  .module h3 { font-size: 1.2rem; margin: 0; }
   .module p { margin: 0; }
   .module .actions { margin-top: auto; }
   .best { color: var(--muted); }
