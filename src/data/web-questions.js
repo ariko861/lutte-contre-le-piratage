@@ -2,7 +2,7 @@
 //
 // type "order" : `steps` donne les étapes dans le bon ordre ; le jeu les mélange.
 // type "choice" : un `context` facultatif, une `prompt` et des `options` ;
-// une seule option a `ok: true`.
+// une seule option a `ok: true`. Un `code` facultatif affiche un bloc de code.
 
 export const webQuestions = [
   {

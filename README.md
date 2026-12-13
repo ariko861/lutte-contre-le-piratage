@@ -40,6 +40,8 @@ Celles du module « Et l'IA dans tout ça ? » sont dans `src/data/ia-questions.
 
 Celles du module « L'IA, tes fichiers et tes e-mails » sont dans `src/data/donnees-questions.js` ; elles réutilisent les types `choice` et `sort`.
 
+Celles du module « Les bases du code » sont dans `src/data/code-questions.js` ; elles réutilisent `choice` (avec un champ `code` facultatif pour afficher du pseudo-code) et `sort`.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.

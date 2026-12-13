@@ -18,6 +18,8 @@
 
 {#if question.context}<p class="context">{question.context}</p>{/if}
 
+{#if question.code}<pre class="code"><code>{question.code}</code></pre>{/if}
+
 <p class="prompt">{question.prompt}</p>
 
 <div class="choices">

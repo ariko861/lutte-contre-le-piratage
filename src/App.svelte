@@ -5,6 +5,7 @@
   import CentralLesson from './lib/central/Lesson.svelte'
   import IaLesson from './lib/ia/Lesson.svelte'
   import DonneesLesson from './lib/donnees/Lesson.svelte'
+  import CodeLesson from './lib/code/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { themes, savedTheme, applyTheme } from './themes.js'
   import { urlQuestions } from './data/url-questions.js'
@@ -13,6 +14,7 @@
   import { centralQuestions } from './data/central-questions.js'
   import { iaQuestions } from './data/ia-questions.js'
   import { donneesQuestions } from './data/donnees-questions.js'
+  import { codeQuestions } from './data/code-questions.js'
 
   // Les modules de la page d’accueil, rangés par section
   const sections = [
@@ -73,6 +75,19 @@
           desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
           Lesson: CentralLesson,
           questions: centralQuestions,
+        },
+      ],
+    },
+    {
+      title: 'Comprendre le code',
+      desc: 'La logique commune à tous les programmes, pour comprendre ensuite d’où viennent les failles.',
+      modules: [
+        {
+          id: 'code',
+          title: '🧩 Les bases du code',
+          desc: 'Variables, SI, ET, OU, boucles : les briques de tous les langages, en pseudo-code.',
+          Lesson: CodeLesson,
+          questions: codeQuestions,
         },
       ],
     },
