@@ -6,6 +6,7 @@
   import IaLesson from './lib/ia/Lesson.svelte'
   import DonneesLesson from './lib/donnees/Lesson.svelte'
   import CodeLesson from './lib/code/Lesson.svelte'
+  import LibreLesson from './lib/libre/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { themes, savedTheme, applyTheme } from './themes.js'
   import { urlQuestions } from './data/url-questions.js'
@@ -15,6 +16,7 @@
   import { iaQuestions } from './data/ia-questions.js'
   import { donneesQuestions } from './data/donnees-questions.js'
   import { codeQuestions } from './data/code-questions.js'
+  import { libreQuestions } from './data/libre-questions.js'
 
   // Les modules de la page d’accueil, rangés par section
   const sections = [
@@ -88,6 +90,13 @@
           desc: 'Variables, SI, ET, OU, boucles : les briques de tous les langages, en pseudo-code.',
           Lesson: CodeLesson,
           questions: codeQuestions,
+        },
+        {
+          id: 'libre',
+          title: '🧱 Open source, failles et mises à jour',
+          desc: 'Les briques partagées du numérique, ce qu’est une faille, et pourquoi mettre à jour vite.',
+          Lesson: LibreLesson,
+          questions: libreQuestions,
         },
       ],
     },

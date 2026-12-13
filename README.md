@@ -42,6 +42,8 @@ Celles du module « L'IA, tes fichiers et tes e-mails » sont dans `src/data/don
 
 Celles du module « Les bases du code » sont dans `src/data/code-questions.js` ; elles réutilisent `choice` (avec un champ `code` facultatif pour afficher du pseudo-code) et `sort`.
 
+Celles du module « Open source, failles et mises à jour » sont dans `src/data/libre-questions.js` ; elles réutilisent `choice`, `sort` et `order`.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.
