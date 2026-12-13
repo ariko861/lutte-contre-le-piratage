@@ -65,7 +65,7 @@
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
   }
   .name { font-weight: 600; }
   .bins {

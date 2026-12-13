@@ -6,6 +6,7 @@
   import IaLesson from './lib/ia/Lesson.svelte'
   import DonneesLesson from './lib/donnees/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
+  import { themes, savedTheme, applyTheme } from './themes.js'
   import { urlQuestions } from './data/url-questions.js'
   import { emailQuestions } from './data/email-questions.js'
   import { webQuestions } from './data/web-questions.js'
@@ -58,6 +59,9 @@
     },
   ]
 
+  let theme = $state(savedTheme())
+  applyTheme(theme)
+
   const bestKey = (m) => `lcp.best.${m.id}`
 
   let screen = $state('home') // home | lesson | quiz | results
@@ -100,6 +104,12 @@
 <main>
   <header class="top">
     <button class="brand" onclick={() => (screen = 'home')}>🛡️ Luttons contre le piratage</button>
+    <label class="theme">
+      Thème
+      <select bind:value={theme} onchange={() => applyTheme(theme, true)}>
+        {#each themes as t}<option value={t.id}>{t.label}</option>{/each}
+      </select>
+    </label>
   </header>
 
   {#if screen === 'home'}
@@ -144,7 +154,27 @@
 
 <style>
   .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 1.5rem;
+  }
+  .theme {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .theme select {
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.4rem;
   }
   .brand {
     font: inherit;

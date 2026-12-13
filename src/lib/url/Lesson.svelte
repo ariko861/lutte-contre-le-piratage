@@ -116,7 +116,7 @@
   .piece {
     padding: 0.2rem 0.55rem;
     border: 2px solid currentColor;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
   }
   .piece.sub { color: var(--c-sub); }
   .piece.domain { color: var(--c-domain); background: var(--good-soft); }
@@ -162,7 +162,7 @@
   .k-query { color: var(--c-query); }
   .rule {
     padding: 1rem 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
   }
   .rule p:first-child { margin-top: 0; }

@@ -98,7 +98,7 @@
     width: 100%;
     padding: 0.55rem 0.8rem;
     border: 2px solid var(--line-strong);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--text);
     cursor: pointer;
@@ -128,7 +128,7 @@
     min-height: 2.75rem;
     padding: 0 0.8rem;
     border: 2px dashed var(--line);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
   }
   .num {
     flex: none;

@@ -44,7 +44,7 @@
     text-align: left;
     padding: 0.8rem 1rem;
     border: 2px solid var(--line-strong);
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--text);
     cursor: pointer;

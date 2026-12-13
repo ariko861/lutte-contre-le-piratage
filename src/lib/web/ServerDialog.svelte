@@ -85,7 +85,7 @@
     gap: 0.75rem;
     padding: 1rem;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--bg);
   }
   .node {
@@ -107,7 +107,7 @@
   .msg {
     margin: 0;
     padding: 0.5rem 0.75rem;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     font-size: 0.95rem;
   }
   .arrow { font-weight: 800; }

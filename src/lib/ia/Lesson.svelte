@@ -106,7 +106,7 @@
   }
   .rule {
     padding: 1rem 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
   }
   .rule p { margin-top: 0; }

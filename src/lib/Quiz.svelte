@@ -116,7 +116,7 @@
   }
   .feedback {
     padding: 1rem 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: 2px solid var(--bad);
     background: var(--bad-soft);
   }

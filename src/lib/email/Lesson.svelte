@@ -82,7 +82,7 @@
   .icon { font-size: 1.4rem; }
   .rule {
     padding: 1rem 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
   }
   .rule p { margin: 0; }

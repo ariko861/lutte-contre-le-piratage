@@ -43,7 +43,7 @@
     font-weight: 600;
     padding: 0.9rem;
     border: 2px solid var(--line-strong);
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--surface);
     color: var(--text);
     cursor: pointer;

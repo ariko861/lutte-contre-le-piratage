@@ -73,7 +73,7 @@
     gap: 0.75rem;
     padding: 1rem;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--bg);
   }
   .tabs {
@@ -114,7 +114,7 @@
     padding: 0.6rem 0.4rem;
     font-size: 0.9rem;
     border: 2px dashed var(--line-strong);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     color: var(--muted);
   }
   .places li.from {

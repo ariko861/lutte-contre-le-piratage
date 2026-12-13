@@ -73,7 +73,7 @@
 <style>
   .mail {
     border: 1px solid var(--line-strong);
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--surface);
     overflow: hidden;
   }
@@ -104,7 +104,7 @@
     display: inline-block;
     padding: 0.3rem 0.6rem;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     font-family: var(--mono);
     font-size: 0.9rem;
   }
@@ -127,7 +127,7 @@
   .as-button {
     display: inline-block;
     padding: 0.5rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--accent);
     color: light-dark(#fff, #0d1520);
     font-weight: 600;

@@ -25,7 +25,13 @@
   --c-path: light-dark(#b0661a, #f0a860);
   --c-query: light-dark(#a8326e, #f08cbe);
 
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-title: var(--font-body);
+  --radius-lg: 16px;
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  font-family: var(--font-body);
   line-height: 1.55;
   color: var(--text);
   background: var(--bg);
@@ -34,6 +40,8 @@
 * { box-sizing: border-box; }
 
 body { margin: 0; }
+
+h1, h2, h3 { font-family: var(--font-title); }
 
 main {
   max-width: 760px;
@@ -47,7 +55,7 @@ main {
   gap: 1rem;
   padding: 1.5rem;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
 }
 .card h2 { margin: 0; }
@@ -66,7 +74,7 @@ main {
   font-weight: 600;
   padding: 0.65rem 1.2rem;
   border: 2px solid var(--accent);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--accent);
   color: light-dark(#fff, #0d1520);
   cursor: pointer;
@@ -83,3 +91,66 @@ button:focus-visible {
 }
 
 code { font-family: var(--mono); }
+
+/* ---------- Thème « École » : cahier à carreaux le jour, tableau noir la nuit ---------- */
+
+:root[data-theme='ecole'] {
+  --bg: light-dark(#fbf8ef, #1e2a24);
+  --surface: light-dark(#fffdf6, #24332b);
+  --text: light-dark(#2a2833, #eef1e8);
+  --muted: light-dark(#5b5866, #aab6ad);
+  --line: light-dark(#d4ccb8, #3e5046);
+  --line-strong: light-dark(#4a4652, #c9d1c5);
+  --grid: light-dark(#dfe7f3, #ffffff08);
+
+  --accent: light-dark(#2347a6, #f3d76a);
+  --accent-soft: light-dark(#e4ebfb, #3b3a25);
+  --good: light-dark(#2e7d32, #8fdc93);
+  --good-soft: light-dark(#e6f4e3, #1f3a26);
+  --good-text: light-dark(#1f5f24, #b5ecb8);
+  --bad: light-dark(#c62828, #ff9a8a);
+  --bad-soft: light-dark(#fbe6e2, #43261f);
+  --bad-text: light-dark(#9a1f1f, #ffc0b5);
+  --warn: light-dark(#b85c00, #ffb866);
+
+  /* Coins irréguliers, comme tracés à la main */
+  --radius-lg: 255px 18px 225px 16px / 16px 225px 18px 255px;
+  --radius: 20px 8px 18px 7px / 7px 18px 8px 20px;
+  --radius-sm: 12px 4px 10px 5px / 5px 10px 4px 12px;
+  --sketch-shadow: 3px 4px 0 light-dark(#4a465233, #00000055);
+
+  /* Polices utilisées si elles sont présentes, sinon un repli proche */
+  --font-body: Andika, 'Comic Neue', 'Trebuchet MS', system-ui, sans-serif;
+  --font-title: 'Patrick Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', var(--font-body);
+
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme='ecole'] h1,
+[data-theme='ecole'] h2,
+[data-theme='ecole'] h3 {
+  font-weight: 400; /* Patrick Hand n'a pas de gras */
+  letter-spacing: 0.01em;
+}
+
+[data-theme='ecole'] .card {
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--sketch-shadow);
+}
+
+[data-theme='ecole'] .btn {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 1.15rem;
+  box-shadow: var(--sketch-shadow);
+  transition: transform 0.15s;
+}
+[data-theme='ecole'] .btn:hover { transform: rotate(-1deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='ecole'] .btn:hover { transform: none; }
+}

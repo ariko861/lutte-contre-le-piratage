@@ -96,7 +96,7 @@
     gap: 0.5rem;
     padding: 1rem;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--bg);
   }
   figure h4 { margin: 0; font-size: 1.05rem; }
@@ -117,7 +117,7 @@
   .note { color: var(--muted); margin: 0; }
   .rule {
     padding: 1rem 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
   }
   .rule ul { margin: 0; padding-left: 1.25rem; }

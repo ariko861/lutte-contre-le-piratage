@@ -121,7 +121,7 @@
   .plan {
     padding: 1rem;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--bg);
   }
   .plan h4 { margin: 0 0 0.5rem; font-size: 1.05rem; }
@@ -135,7 +135,7 @@
   }
   .rule {
     padding: 1rem 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--radius);
     background: var(--accent-soft);
   }
   .rule ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.3rem; }
