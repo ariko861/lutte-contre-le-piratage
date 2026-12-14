@@ -27,3 +27,5 @@ dist-ssr
 .deploy.env
 # Notes de déploiement et configuration du serveur : hors du dépôt
 DEPLOIEMENT.md
+# Logo Hénallux : protégé, hors du dépôt public (copié à la main sur le serveur)
+public/logo-henallux.png

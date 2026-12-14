@@ -40,6 +40,8 @@ fi
 echo "==> Envoi vers $DEPLOY_DEST ${DRY_RUN:+(simulation)}"
 # --delete : retire du serveur les fichiers qui n'existent plus dans le site.
 # --chmod : fichiers lisibles par Apache, quel que soit l'umask local.
-rsync -rlvz --delete --checksum --chmod=D755,F644 $DRY_RUN dist/ "$DEPLOY_DEST"
+# --exclude : le logo Hénallux n'est pas dans le dépôt ; il est copié une fois à la main
+# sur le serveur, et rsync ne l'envoie ni ne l'efface.
+rsync -rlvz --delete --checksum --chmod=D755,F644 --exclude=/logo-henallux.png $DRY_RUN dist/ "$DEPLOY_DEST"
 
 echo "==> Terminé"

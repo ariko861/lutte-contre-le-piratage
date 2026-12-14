@@ -52,6 +52,10 @@ Celles du module « Open source, failles et mises à jour » sont dans `src/data
 
 Celles du module « Comment marche ce site ? » sont dans `src/data/site-questions.js` ; elles réutilisent `choice` et `sort`. Certains extraits de code viennent du vrai code du site (`src/lib/site/source.js`) : si on modifie ce code, vérifier que les réponses restent justes.
 
+## Logo Hénallux
+
+Le thème « Hénallux » (`?theme=henallux`) affiche le logo de l'école, `public/logo-henallux.png`. Ce logo est protégé : il n'est pas dans le dépôt (voir `.gitignore`). Pour l'afficher en développement, le placer dans `public/` ; en ligne, il est copié une fois à la main dans le dossier du site sur le serveur, et `deploy.sh` ne l'envoie ni ne l'efface.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.
