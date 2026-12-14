@@ -85,6 +85,18 @@ export const bddQuestions = [
   },
   {
     type: 'choice',
+    context: 'Un site affiche une bannière avec un gros bouton « Tout accepter ». Pour refuser, il faut cliquer sur « Paramétrer », puis décocher dix cases une par une.',
+    prompt: 'Qu’en penses-tu ?',
+    options: [
+      { t: 'C’est normal : le site a le droit de préférer que tu acceptes' },
+      { t: 'Ce n’est pas conforme : refuser doit être aussi simple qu’accepter', ok: true },
+      { t: 'C’est obligatoire : la loi impose de détailler chaque cookie avant de refuser' },
+    ],
+    explanation:
+      'Ton accord doit être un vrai choix : un bouton « Tout refuser » aussi visible que « Tout accepter », et aucune case cochée d’avance. Les cookies nécessaires au site (connexion, panier) restent, eux, sans ton accord.',
+  },
+  {
+    type: 'choice',
     prompt: 'Tu veux savoir quelles données une entreprise garde sur toi. Que peux-tu faire ?',
     options: [
       { t: 'Rien : ce sont ses données, elle n’a pas à te les montrer' },

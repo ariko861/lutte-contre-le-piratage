@@ -140,4 +140,16 @@ export const webQuestions = [
     explanation:
       'Ton adresse IP n’est pas un secret : tout site que tu visites la voit forcément. L’afficher ne prouve rien. C’est une arnaque au faux support technique : ferme l’onglet et n’appelle jamais ce numéro.',
   },
+  {
+    type: 'choice',
+    context: 'Tu t’es connecté·e hier à ta boutique en ligne. Aujourd’hui, tu rouvres le site : tu es toujours connecté·e, sans retaper ton mot de passe.',
+    prompt: 'Comment le site sait-il que c’est toi ?',
+    options: [
+      { t: 'Il reconnaît ton visage grâce à la caméra' },
+      { t: 'Ton navigateur lui présente le cookie reçu hier, comme un badge', ok: true },
+      { t: 'Le serveur se souvient de toutes les personnes qui sont passées' },
+    ],
+    explanation:
+      'Le serveur ne se souvient de rien d’une demande à l’autre. À ta connexion, il a donné un cookie à ton navigateur, qui le lui présente à chaque visite. Efface tes cookies, et tu devras te reconnecter.',
+  },
 ]

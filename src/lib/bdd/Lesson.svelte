@@ -1,8 +1,9 @@
 <script>
   // Leçon : les bases de données (où vivent les données d'un compte), les fuites,
   // et le RGPD (règles imposées aux entreprises, droits des personnes).
-  // Sources RGPD : règlement (UE) 2016/679, art. 12, 15 à 17, 21, 33, 34 et 83 ;
-  // autoriteprotectiondonnees.be.
+  // Sources RGPD : règlement (UE) 2016/679, art. 7, 12, 15 à 17, 21, 33, 34 et 83 ;
+  // autoriteprotectiondonnees.be. Cookies : directive 2002/58/CE (« ePrivacy »), art. 5.3,
+  // et l'arrêt Planet49 de la Cour de justice de l'UE (2019) sur les cases précochées.
   import Steps from '../Steps.svelte'
   import Table from './Table.svelte'
 
@@ -62,6 +63,16 @@
   <p class="note">Une entreprise qui ne respecte pas le RGPD risque une amende jusqu’à 20 millions d’euros, ou 4 % de son chiffre d’affaires mondial. En 2023, Meta (Facebook) a écopé de 1,2 milliard d’euros.</p>
 {/snippet}
 
+{#snippet cookies()}
+  <p>La bannière « Accepter les cookies ? » est l’exemple le plus visible de « ton accord ». Rappel : un cookie est un badge que ton navigateur présente au site à chaque visite (module « Comment fonctionne internet »).</p>
+  <ul class="cases">
+    <li><strong>Les cookies nécessaires</strong> (rester connecté·e, garder ton panier) n’ont pas besoin de ton accord.</li>
+    <li><strong>Les autres</strong>, pour mesurer l’audience ou cibler la publicité, en ont besoin. Ce sont eux que la bannière te demande.</li>
+  </ul>
+  <p>Certains sont déposés par un <strong>publicitaire</strong> présent sur des milliers de sites. Il reconnaît son badge partout où tu passes : c’est pour ça que les chaussures regardées une fois te suivent ensuite de site en site.</p>
+  <p class="note">Les règles : refuser doit être aussi simple qu’accepter (un bouton « Tout refuser » dès le premier écran), aucune case cochée d’avance, et tu peux changer d’avis à tout moment, souvent via un lien « Cookies » en bas de page.</p>
+{/snippet}
+
 {#snippet rights_()}
   <p>Le RGPD te donne aussi des <strong>droits</strong>, que tu peux exercer gratuitement, auprès de n’importe quelle entreprise ou administration :</p>
   <ul class="cases">
@@ -100,6 +111,7 @@
     { title: 'Les fuites de données', body: leak },
     { title: 'Que font les pirates d’une base volée ?', body: after },
     { title: 'Le RGPD : des règles pour les entreprises', body: rgpd },
+    { title: 'La bannière des cookies', body: cookies },
     { title: 'Le RGPD : tes droits', body: rights_ },
     { title: 'Exercer tes droits', body: howTo },
     { title: 'À retenir', body: remember },

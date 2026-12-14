@@ -80,13 +80,8 @@
 {/snippet}
 
 {#snippet cookies()}
-  <p>Un <strong>cookie</strong> ressemble à ce carnet, avec une grande différence : c’est une petite étiquette que le site dépose dans ton navigateur, et que ton navigateur lui <strong>renvoie à chaque visite</strong>. Comme un badge qu’on présente à l’entrée : le site sait que c’est toi qui reviens.</p>
-  <ul class="pair">
-    <li><strong>Le carnet</strong> (<code>localStorage</code>) : reste dans ton navigateur, le serveur ne le voit pas.</li>
-    <li><strong>Le cookie</strong> : repart vers le serveur, à chaque demande.</li>
-  </ul>
-  <p>Les cookies servent à rester connecté·e, à garder un panier d’achats… ou à te suivre de site en site pour la publicité. C’est pour ces derniers qu’on te demande « Accepter les cookies ? ».</p>
-  <p class="note">Le programme de ce site ne dépose aucun cookie : il n’a ni compte à retenir, ni visiteur à suivre.</p>
+  <p>Tu te souviens du <strong>cookie</strong> (module « Comment fonctionne internet ») ? C’est un badge que ton navigateur <strong>renvoie au serveur</strong> à chaque visite. Le carnet, lui, ne quitte jamais ton navigateur.</p>
+  <p>Le programme de ce site ne dépose aucun cookie : il n’a ni compte à retenir, ni visiteur à suivre. C’est pour ça qu’il ne t’affiche pas de bannière « Accepter les cookies ? ».</p>
 {/snippet}
 
 {#snippet visible()}

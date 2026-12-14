@@ -1,6 +1,6 @@
 <script>
   // Leçon courte avant le quiz : ce qu'est un serveur, le trajet d'une page web,
-  // et ce que protège HTTPS.
+  // ce que protège HTTPS, et comment un cookie permet au serveur de se souvenir de toi.
   import ServerDialog from './ServerDialog.svelte'
   import Steps from '../Steps.svelte'
 
@@ -11,6 +11,13 @@
     { icon: '📖', title: 'Le DNS trouve l’adresse IP', text: 'Le DNS est l’annuaire d’internet : il traduit le nom bpost.be en un numéro, l’adresse IP, qui ressemble à 203.0.113.10. C’est ce numéro qui dit où livrer les données.' },
     { icon: '🛣️', title: 'La demande voyage', text: 'Elle passe par ta box, ton fournisseur d’accès, puis de routeur en routeur jusqu’au serveur du site. Chacun de ces intermédiaires la voit passer.' },
     { icon: '🖥️', title: 'Le serveur répond', text: 'Il renvoie la page par le même chemin, et ton navigateur l’affiche. Le tout prend souvent moins d’une seconde.' },
+  ]
+
+  // Un échange avec une boutique : le cookie sert de badge
+  const badge = [
+    { you: 'Voici mon e-mail et mon mot de passe.', server: 'C’est bon. Garde ce badge : session=8f3a2c.' },
+    { you: 'Montre-moi mes commandes. 🎫 session=8f3a2c', server: 'Ah, c’est toi ! Voici tes commandes.' },
+    { you: 'Montre-moi mes commandes.', server: 'Qui es-tu ? Connecte-toi d’abord.', note: 'Sans le badge' },
   ]
 
   const visibility = [
@@ -59,6 +66,21 @@
   </table>
 {/snippet}
 
+{#snippet cookies()}
+  <p>Un serveur a une mémoire de poisson rouge : chaque demande arrive seule, il ne sait pas que c’est toi qui viens de te connecter. Pour se souvenir de toi, il te donne un <strong>cookie</strong> : un petit texte que ton navigateur garde, et qu’il lui présente à chaque nouvelle demande, comme un badge.</p>
+  <ol class="badge">
+    {#each badge as b}
+      <li>
+        {#if b.note}<p class="tag">{b.note}</p>{/if}
+        <p><span aria-hidden="true">🧑</span> <strong>Toi :</strong> « {b.you} »</p>
+        <p><span aria-hidden="true">🖥️</span> <strong>Serveur :</strong> « {b.server} »</p>
+      </li>
+    {/each}
+  </ol>
+  <p>C’est grâce aux cookies que tu restes connecté·e, que ton panier ne se vide pas, que le site se souvient de ta langue.</p>
+  <p class="note">Qui vole ton badge entre à ta place, sans mot de passe. C’est une raison de plus pour le <code>https://</code>, qui protège le badge en route, et pour cliquer sur « Se déconnecter » sur un ordinateur partagé.</p>
+{/snippet}
+
 {#snippet remember()}
   <div class="rule">
     <p>Le cadenas veut dire <strong>« conversation chiffrée »</strong>, pas <strong>« site honnête »</strong> : un site d’arnaque peut avoir le sien en quelques minutes.</p>
@@ -73,6 +95,7 @@
     { title: 'Un serveur, c’est quoi ?', body: server },
     { title: 'Le voyage d’une page web', body: trip },
     { title: 'Le « s » de https et le cadenas 🔒', body: https },
+    { title: 'Les cookies : comment un site se souvient de toi', body: cookies },
     { title: 'À retenir', body: remember },
   ]}
   {onstart}
@@ -80,6 +103,21 @@
 />
 
 <style>
+  .badge {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .badge li {
+    padding: 0.5rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+  .badge p { margin: 0; }
+  .badge .tag { font-size: 0.85rem; color: var(--warn); font-weight: 700; }
   .journey {
     list-style: none;
     padding: 0;
