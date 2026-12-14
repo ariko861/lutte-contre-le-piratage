@@ -137,6 +137,33 @@
       ],
     },
     {
+      title: 'Culture : l’histoire du numérique',
+      desc: 'Les personnes et les idées qui ont fait nos outils.',
+      modules: [
+        {
+          id: 'pionniers',
+          title: '🧮 Les pionniers de l’informatique',
+          desc: 'Ada Lovelace, Alan Turing, Grace Hopper… de la machine à cartes perforées à la naissance d’internet.',
+          load: () => import('./lib/pionniers/Lesson.svelte'),
+          experimental: true,
+        },
+        {
+          id: 'codes',
+          title: '🔐 Codes secrets, de César à HTTPS',
+          desc: 'Casse le code de César, découvre Enigma et comprends le cadenas de ton navigateur.',
+          load: () => import('./lib/codes/Lesson.svelte'),
+          experimental: true,
+        },
+        {
+          id: 'figures',
+          title: '🧑‍💻 Les figures du web libre',
+          desc: 'Berners-Lee, Stallman, Torvalds, Swartz, Snowden… ce qu’on leur doit, et ce qui fait débat.',
+          load: () => import('./lib/figures/Lesson.svelte'),
+          experimental: true,
+        },
+      ],
+    },
+    {
       title: 'Et ce site, comment marche-t-il ?',
       desc: 'Un coup d’œil dans les coulisses de la page que tu regardes.',
       modules: [
