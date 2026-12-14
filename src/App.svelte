@@ -151,7 +151,7 @@
     <label class="theme">
       Thème
       <select bind:value={theme} onchange={() => applyTheme(theme, true)}>
-        {#each themes as t}<option value={t.id}>{t.label}</option>{/each}
+        {#each themes.filter((t) => !t.hidden || t.id === theme) as t}<option value={t.id}>{t.label}</option>{/each}
       </select>
     </label>
   </header>
