@@ -152,6 +152,7 @@
           title: '🔐 Codes secrets, de César à HTTPS',
           desc: 'Casse le code de César, découvre Enigma et comprends le cadenas de ton navigateur.',
           load: () => import('./lib/codes/Lesson.svelte'),
+          quiz: () => import('./data/codes-questions.js').then((q) => q.codesQuestions),
           experimental: true,
         },
         {
@@ -179,7 +180,8 @@
   ]
 
   // Un module `experimental` n'apparaît qu'avec le lien `?mode=experimental`.
-  // Sa leçon est chargée à part (`load`) : les autres visiteurs ne la téléchargent pas.
+  // Sa leçon (`load`) et son quiz éventuel (`quiz`) sont chargés à part :
+  // les autres visiteurs ne les téléchargent pas.
   // Caché, pas secret : le fichier reste sur le serveur.
   const experimental = new URLSearchParams(location.search).get('mode') === 'experimental'
   const shown = sections
@@ -209,13 +211,20 @@
     screen = 'results'
   }
 
-  async function lesson(m) {
+  // Charge la leçon et le quiz d'un module en test, la première fois.
+  async function ready(m) {
     if (m.load) m.Lesson ??= (await m.load()).default
+    if (m.quiz) m.questions ??= await m.quiz()
+  }
+
+  async function lesson(m) {
+    await ready(m)
     current = m
     screen = 'lesson'
   }
 
-  function play(m = current) {
+  async function play(m = current) {
+    await ready(m)
     current = m
     run += 1
     screen = 'quiz'
@@ -263,7 +272,7 @@
               {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
               <div class="actions">
                 <button class="btn ghost" onclick={() => lesson(m)}>Leçon</button>
-                {#if m.questions}<button class="btn" onclick={() => play(m)}>Jouer</button>{/if}
+                {#if m.questions || m.quiz}<button class="btn" onclick={() => play(m)}>Jouer</button>{/if}
               </div>
             </article>
           {/each}

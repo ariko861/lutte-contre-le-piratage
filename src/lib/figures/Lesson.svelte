@@ -17,7 +17,7 @@
     name="Paul Otlet"
     when="Belgique, 1868-1944"
     did="Avec Henri La Fontaine, il crée à Bruxelles le Mundaneum : un immense fichier qui veut rassembler tout le savoir du monde, sur des millions de fiches. En 1934, il imagine qu’on pourra un jour consulter n’importe quel document depuis chez soi, sur un écran, à travers un réseau."
-    owe="Une des premières idées de ce que deviendra le web, soixante ans avant lui. Le Mundaneum est aujourd’hui un musée, à Mons."
+    owe="Une des premières idées de ce que deviendra le web, plus de cinquante ans avant lui. Le Mundaneum est aujourd’hui un musée, à Mons."
     debate="Son projet était fait de papier et de tiroirs : il est resté inachevé. On le présente parfois comme l’inventeur de Google, ce qui est exagéré : c’est un précurseur, pas un ingénieur du web."
   />
 {/snippet}
@@ -37,7 +37,7 @@
   <Portrait
     name="Richard Stallman"
     when="États-Unis, né en 1953"
-    did="Chercheur au MIT, il lance en 1983 le projet GNU : écrire un système complet de logiciels libres. Il définit quatre libertés : utiliser un programme, l’étudier, le modifier et le partager. Sa licence GPL oblige ceux qui modifient un logiciel libre à partager à leur tour leurs améliorations."
+    did="Programmeur au MIT, il lance en 1983 le projet GNU : écrire un système complet de logiciels libres. Il définit quatre libertés : utiliser un programme, l’étudier, le modifier et le partager. Sa licence GPL oblige ceux qui distribuent une version modifiée d’un logiciel à la partager à leur tour, avec les mêmes libertés."
     owe="L’idée même de logiciel libre, et une grande partie des outils qui font tourner les serveurs d’internet."
     debate="Ses prises de position, notamment sur les femmes et sur une affaire d’abus sexuels, ont été vivement critiquées. Il a quitté la présidence de sa fondation en 2019. Son retour à son conseil d’administration en 2021 a de nouveau divisé la communauté."
   />
@@ -78,7 +78,7 @@
   <Portrait
     name="Phil Zimmermann"
     when="États-Unis, né en 1954"
-    did="En 1991, il publie gratuitement PGP, un logiciel qui permet à n’importe qui de chiffrer ses e-mails. Le gouvernement américain, qui considère alors le chiffrement puissant comme une arme, ouvre une enquête contre lui pour « exportation d’armes ». Pour se défendre, il publie le code de PGP dans un livre imprimé : un livre, ça, on a le droit de l’exporter. L’enquête est abandonnée en 1996."
+    did="En 1991, il publie gratuitement PGP, un logiciel qui permet à n’importe qui de chiffrer ses e-mails. Le gouvernement américain, qui considère alors le chiffrement puissant comme une arme, ouvre une enquête contre lui pour « exportation d’armes ». Pour montrer l’absurdité de la règle, il publie le code de PGP dans un livre imprimé : un livre, ça, on a le droit de l’exporter. L’enquête est classée sans suite en 1996."
     owe="L’idée que le chiffrement n’est pas réservé aux militaires et aux banques. Les messageries chiffrées d’aujourd’hui en héritent."
     debate="La question qu’il a posée n’est toujours pas réglée : des gouvernements, y compris en Europe, demandent régulièrement un moyen de lire les messages chiffrés pour lutter contre la criminalité."
   />
@@ -89,7 +89,7 @@
     name="Aaron Swartz"
     when="États-Unis, 1986-2013"
     did="À 14 ans, il participe à la création du format RSS, qui permet de suivre des sites sans les visiter. Il contribue ensuite à Creative Commons, puis à Reddit. Militant pour le libre accès au savoir, il télécharge en 2010 et 2011 des millions d’articles scientifiques depuis le réseau du MIT. Poursuivi par la justice américaine, il risque jusqu’à 35 ans de prison. Il met fin à ses jours en janvier 2013, à 26 ans."
-    owe="En 2012, il est l’une des figures de la mobilisation contre SOPA, une loi américaine qui aurait permis de bloquer des sites entiers. la version anglaise de Wikipédia ferme une journée en protestation, et la loi est abandonnée."
+    owe="En 2012, il est l’une des figures de la mobilisation contre SOPA, une loi américaine qui aurait permis de bloquer des sites entiers. La version anglaise de Wikipédia ferme une journée en protestation, et la loi est abandonnée."
     debate="Pour ses défenseurs, la recherche payée par l’argent public devrait être accessible à tous, et les poursuites étaient disproportionnées. Pour d’autres, il a enfreint la loi et les conditions d’accès, quelles que soient ses intentions. Sa mort a relancé le mouvement pour le libre accès aux publications scientifiques."
   />
   <p class="note">Si tu traverses une période difficile, le Centre de prévention du suicide répond gratuitement, jour et nuit, au <strong>0800 32 123</strong>.</p>
@@ -100,7 +100,7 @@
     name="Edward Snowden"
     when="États-Unis, né en 1983"
     did="Employé d’un sous-traitant de la NSA, le service de renseignement américain, il transmet en 2013 à des journalistes des milliers de documents secrets. Ils révèlent une surveillance de masse : des communications du monde entier collectées, parfois avec l’aide des grandes entreprises du numérique."
-    owe="Après ses révélations, le chiffrement s’est généralisé : le cadenas HTTPS sur presque tous les sites, le chiffrement de bout en bout dans les messageries."
+    owe="Ses révélations ont accéléré la généralisation du chiffrement : HTTPS sur presque tous les sites, le chiffrement de bout en bout dans les messageries."
     debate="Lanceur d’alerte pour les uns, traître pour les autres : il est poursuivi aux États-Unis pour espionnage. Il vit en Russie depuis 2013 et en a obtenu la nationalité en 2022, ce que beaucoup lui reprochent."
   />
 {/snippet}
@@ -111,7 +111,7 @@
     when="Autriche, né en 1987"
     did="Étudiant en droit, il demande en 2011 à Facebook toutes les données qu’il a sur lui. Il reçoit plus de 1 200 pages. Il porte plainte, et va jusqu’à la Cour de justice de l’Union européenne, qui annule en 2015, puis en 2020, les accords permettant d’envoyer facilement les données des Européens aux États-Unis."
     owe="La preuve que le droit d’accès à tes données (voir le module « Bases de données ») n’est pas qu’une formalité. Son association, noyb, continue d’attaquer les entreprises qui ne respectent pas le RGPD."
-    debate="Un nouvel accord transatlantique a été signé en 2023. Schrems le juge aussi fragile que les précédents ; d’autres estiment que ces annulations à répétition créent surtout de l’insécurité pour les entreprises."
+    debate="En 2023, la Commission européenne a adopté un nouveau cadre pour ces transferts. Un premier recours contre lui a été rejeté en 2025, mais Schrems le juge aussi fragile que les précédents ; d’autres estiment que ces annulations à répétition créent surtout de l’insécurité pour les entreprises."
   />
 {/snippet}
 
@@ -119,8 +119,8 @@
   <p>Tu as remarqué : surtout des hommes. C’est le reflet d’un milieu longtemps très masculin, pas d’un manque de femmes qui ont compté. Quelques-unes, parmi d’autres :</p>
   <ul class="list">
     <li><strong>Elizabeth Feinler</strong> : dans les années 1970 et 1980, son équipe tient l’annuaire du réseau ancêtre d’internet, et met en place les terminaisons <code>.com</code>, <code>.org</code>, <code>.gov</code>…</li>
-    <li><strong>Radia Perlman</strong> : en 1985, elle invente une méthode qui permet de relier de nombreux réseaux sans que les messages tournent en rond. On la surnomme parfois « la mère d’internet », un titre qu’elle trouve elle-même exagéré.</li>
-    <li><strong>Mitchell Baker</strong> : elle a longtemps dirigé Mozilla, qui publie Firefox, l’un des rares navigateurs indépendants des géants du web.</li>
+    <li><strong>Radia Perlman</strong> : au milieu des années 1980, elle invente une méthode qui permet de relier de nombreux équipements d’un réseau local sans que les messages tournent en rond. On la surnomme parfois « la mère d’internet », un titre qu’elle trouve elle-même exagéré.</li>
+    <li><strong>Mitchell Baker</strong> : elle a longtemps dirigé Mozilla, qui publie Firefox, l’un des rares navigateurs indépendants des géants du web, même si l’essentiel des revenus de Mozilla vient d’un contrat avec Google.</li>
   </ul>
   <p>Et beaucoup de noms qu’on ne retient pas : des milliers de bénévoles qui écrivent du code libre, corrigent Wikipédia ou traduisent des logiciels.</p>
 {/snippet}

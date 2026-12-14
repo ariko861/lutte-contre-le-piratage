@@ -24,7 +24,7 @@
       text: 'Un vrai médecin affirme dans une vidéo qu’un traitement non reconnu guérit une maladie grave. Deux millions de vues. Les autorités de santé disent que ce n’est pas prouvé.',
       keep: 'Le consensus scientifique évolue, et il s’est parfois trompé. Qui décide de ce qui est vrai en médecine : une entreprise ?',
       act: 'Des malades pourraient renoncer à un traitement efficace. Le titre de médecin donne du poids à l’affirmation.',
-      practice: 'Pendant le Covid, YouTube et Facebook ont retiré beaucoup de vidéos contredisant les autorités de santé, puis certaines règles ont été assouplies. Début 2025, Meta a arrêté son programme de vérification des faits aux États-Unis.',
+      practice: 'Pendant le Covid, YouTube et Facebook ont retiré beaucoup de vidéos contredisant les autorités de santé, puis certaines règles ont été assouplies. En 2025, Meta a arrêté son programme de vérification des faits aux États-Unis.',
     },
     {
       title: 'Un chef d’État conteste une élection',
@@ -52,7 +52,7 @@
       text: 'Deux jours avant une élection, une vidéo montre une candidate qui semble avouer un pot-de-vin. C’est un deepfake (une vidéo fabriquée par IA). Une petite mention « parodie » apparaît à la fin.',
       keep: 'Elle se dit parodie. Et retirer un contenu politique en pleine campagne, c’est aussi peser sur l’élection.',
       act: 'À deux jours du vote, le démenti n’aura pas le temps de circuler. La plupart des gens ne verront jamais la mention.',
-      practice: 'En 2023, en Slovaquie, un faux enregistrement audio d’un candidat a circulé deux jours avant le scrutin. En Europe, le règlement sur l’IA oblige à signaler clairement les deepfakes, et le DSA demande aux grandes plateformes de limiter les risques pour les élections.',
+      practice: 'En 2023, en Slovaquie, un faux enregistrement audio d’un candidat a circulé deux jours avant le scrutin. En Europe, le règlement sur l’IA oblige à signaler clairement les deepfakes, mais pour une parodie évidente, une mention discrète suffit : toute la question est de savoir si celle-ci en est une. Le DSA demande aussi aux grandes plateformes de limiter les risques pour les élections.',
     },
   ]
 

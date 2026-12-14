@@ -56,7 +56,9 @@ Celles du module « Comment marche ce site ? » sont dans `src/data/site-questio
 
 Un module marqué `experimental: true` dans `src/App.svelte` n'apparaît sur l'accueil qu'avec le lien `?mode=experimental`. Sa leçon est importée avec `load: () => import(…)` plutôt qu'avec un `import` en tête de fichier : elle est alors construite dans un fichier à part, que les autres visiteurs ne téléchargent pas. Le module est caché, pas secret : ce fichier reste sur le serveur. Pour le publier, retirer la marque.
 
-Certains modules n'ont pas de quiz noté : « Démocratie et numérique » (son jeu, sans bonne réponse, est dans la leçon : `src/lib/democratie/Moderation.svelte`), et ceux de la section « Culture » (`pionniers`, `codes`, `figures`), dont les schémas interactifs sont dans la leçon.
+Certains modules n'ont pas de quiz noté : « Démocratie et numérique » (son jeu, sans bonne réponse, est dans la leçon : `src/lib/democratie/Moderation.svelte`), et « Les pionniers » et « Les figures du web libre » (section « Culture »).
+
+Celles du module « Codes secrets, de César à HTTPS » sont dans `src/data/codes-questions.js` ; elles réutilisent `choice` (avec `code` pour le message chiffré), `order` et `sort`. Comme le module est en test, le quiz est chargé à part (`quiz: () => import(…)` dans `src/App.svelte`).
 
 ## Licence
 

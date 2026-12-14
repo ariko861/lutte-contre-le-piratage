@@ -20,7 +20,7 @@
 </script>
 
 {#snippet intro()}
-  <p>Ton téléphone est un ordinateur des milliers de fois plus puissant que ceux qui ont envoyé des hommes sur la Lune. Il n’a pas été inventé d’un coup : il repose sur des idées vieilles de près de deux siècles.</p>
+  <p>Ton téléphone est un ordinateur des centaines de milliers de fois plus puissant que ceux qui ont envoyé des hommes sur la Lune. Il n’a pas été inventé d’un coup : il repose sur des idées vieilles de près de deux siècles.</p>
   <p>Voici quelques personnes qui ont posé ces fondations. Certaines sont célèbres, d’autres ont été longtemps oubliées.</p>
 {/snippet}
 
@@ -38,7 +38,7 @@
   <Portrait
     name="Alan Turing"
     when="Royaume-Uni, 1912-1954"
-    did="En 1936, à 24 ans, il imagine sur le papier une machine très simple qui lit et écrit des symboles sur un ruban, en suivant des instructions. Il montre qu’une seule machine de ce genre, « universelle », peut faire tout ce que font les autres : il suffit de lui donner le bon programme. Pendant la guerre, il joue un rôle clé pour casser Enigma (voir le module « Codes secrets »). En 1950, il se demande si une machine peut penser, et propose un test pour en juger."
+    did="En 1936, à 23 ans, il imagine sur le papier une machine très simple qui lit et écrit des symboles sur un ruban, en suivant des instructions. Il montre qu’une seule machine de ce genre, « universelle », peut faire tout ce que font les autres : il suffit de lui donner le bon programme. Pendant la guerre, il joue un rôle clé pour casser Enigma (voir le module « Codes secrets »). En 1950, il se demande si une machine peut penser, et propose un test pour en juger."
     owe="L’idée même d’ordinateur : une seule machine qui change de rôle selon le programme. Ton téléphone est calculatrice, appareil photo et GPS parce qu’il est « universel »."
     debate="En 1952, il est condamné pour homosexualité, alors interdite au Royaume-Uni, et forcé de suivre un traitement hormonal. Il meurt en 1954, à 41 ans, empoisonné au cyanure. Il a été gracié à titre posthume en 2013 et figure depuis 2021 sur les billets de 50 livres."
   />
@@ -78,9 +78,9 @@
 {#snippet hamilton()}
   <Portrait
     name="Margaret Hamilton"
-    when="États-Unis, née en 1936"
+    when="États-Unis, 1936-2026"
     did="Elle dirige au MIT l’équipe qui écrit le logiciel de guidage des missions Apollo. Le 20 juillet 1969, quelques minutes avant que le module lunaire se pose, l’ordinateur de bord est surchargé et déclenche des alarmes. Son logiciel avait été conçu pour ça : il abandonne les tâches secondaires et garde les plus importantes. L’alunissage continue."
-    owe="L’idée qu’un logiciel doit prévoir les erreurs, y compris humaines, et se construire avec autant de rigueur qu’un pont. Elle a fait connaître l’expression « génie logiciel »."
+    owe="L’idée qu’un logiciel doit prévoir les erreurs, y compris humaines, et se construire avec autant de rigueur qu’un pont. Elle est l’une des premières à parler de « génie logiciel »."
   />
 {/snippet}
 
@@ -90,8 +90,8 @@
 {/snippet}
 
 {#snippet arpanet()}
-  <p>En 1969, l’armée américaine finance <strong>ARPANET</strong>, un réseau qui relie quelques universités. Le 29 octobre 1969, un étudiant tente d’envoyer le mot « LOGIN » d’un ordinateur à un autre. Le système plante après deux lettres : le premier message de l’histoire d’internet est « LO ».</p>
-  <p>En 1974, <strong>Vint Cerf</strong> et <strong>Bob Kahn</strong> décrivent TCP/IP : des règles communes pour que des réseaux différents puissent se parler, en découpant les messages en petits paquets (voir le module « Comment fonctionne internet »). Le 1ᵉʳ janvier 1983, ARPANET adopte ces règles : c’est souvent considéré comme la naissance d’internet.</p>
+  <p>En 1969, le ministère américain de la Défense finance <strong>ARPANET</strong>, un réseau qui relie quelques universités et centres de recherche. Le 29 octobre 1969, un étudiant tente d’envoyer le mot « LOGIN » d’un ordinateur à un autre. Le système plante après deux lettres : le premier message de l’histoire d’internet est « LO ».</p>
+  <p>En 1974, <strong>Vint Cerf</strong> et <strong>Bob Kahn</strong> décrivent ce qui deviendra TCP/IP : des règles communes pour que des réseaux différents puissent se parler, en découpant les messages en petits paquets (voir le module « Comment fonctionne internet »). Le 1ᵉʳ janvier 1983, ARPANET adopte ces règles : c’est souvent considéré comme la naissance d’internet.</p>
   <p>Il manque encore une chose pour le grand public : le web. La suite dans le module « Les figures du web libre ».</p>
 {/snippet}
 

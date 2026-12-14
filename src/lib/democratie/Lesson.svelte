@@ -19,7 +19,7 @@
   const books = [
     { who: 'Dominique Cardon', what: 'La démocratie Internet', year: 2010, why: 'les promesses et les limites de la parole en ligne' },
     { who: 'Zeynep Tufekci', what: 'Twitter and Tear Gas', year: 2017, why: 'les mouvements sociaux à l’ère des réseaux (en anglais)' },
-    { who: 'Shoshana Zuboff', what: 'L’âge du capitalisme de surveillance', year: 2019, why: 'le modèle économique des géants du numérique' },
+    { who: 'Shoshana Zuboff', what: 'L’âge du capitalisme de surveillance', year: 2020, why: 'le modèle économique des géants du numérique' },
     { who: 'Asma Mhalla', what: 'Technopolitique', year: 2024, why: 'les géants de la tech comme acteurs politiques' },
     { who: 'Hugo Mercier', what: 'Not Born Yesterday', year: 2020, why: 'pourquoi nous sommes moins crédules qu’on le croit (en anglais)' },
     { who: 'Gérald Bronner', what: 'Apocalypse cognitive', year: 2021, why: 'nos biais face au flot d’informations' },
@@ -69,15 +69,15 @@
 
 {#snippet credulous()}
   <p>Derrière les bulles, il y a une autre question : sommes-nous faciles à manipuler ?</p>
-  <p class="author">📚 <strong>Hugo Mercier</strong>, chercheur en sciences cognitives, <em>Not Born Yesterday</em> (« Pas né d’hier », 2020) : nous sommes plutôt méfiants. Nous jugeons <strong>qui parle</strong> (est-il compétent ? a-t-il intérêt à me tromper ?) et <strong>ce qu’il dit</strong> (est-ce cohérent avec ce que je sais ?). C’est pourquoi la propagande et les campagnes électorales changent rarement les opinions. Et beaucoup de fausses informations sont partagées sans qu’on y croie vraiment : pour amuser, pour montrer de quel côté on est, ou parce qu’y croire ne coûte rien.</p>
+  <p class="author">📚 <strong>Hugo Mercier</strong>, chercheur en sciences cognitives, <em>Not Born Yesterday</em> (2020, non traduit) : nous sommes plutôt méfiants. Nous jugeons <strong>qui parle</strong> (est-il compétent ? a-t-il intérêt à me tromper ?) et <strong>ce qu’il dit</strong> (est-ce cohérent avec ce que je sais ?). C’est pourquoi la propagande et les campagnes électorales changent rarement les opinions. Et beaucoup de fausses informations sont partagées sans qu’on y croie vraiment : pour amuser, pour montrer de quel côté on est, ou parce qu’y croire ne coûte rien.</p>
   <p class="author">📚 <strong>Gérald Bronner</strong>, sociologue, <em>La démocratie des crédules</em> (2013) et <em>Apocalypse cognitive</em> (2021) : sur internet, n’importe qui peut proposer son explication du monde, et les plus motivés (souvent les plus convaincus) publient bien plus que les sceptiques. Sur certains sujets, ce sont donc eux qu’on trouve en premier. Or notre cerveau est attiré par ce qui fait peur, ce qui scandalise, ce qui confirme. Ces biais sont anciens, mais des plateformes qui vivent de notre attention les exploitent comme jamais.</p>
   <p class="note">On reproche parfois à Bronner d’expliquer les croyances surtout par nos biais, et pas assez par des causes sociales, comme la méfiance envers des institutions qui ont parfois menti.</p>
-  <p>Une troisième piste vient de <strong>Yochai Benkler</strong> et ses collègues (<em>Network Propaganda</em>, 2018) : aux États-Unis, la télévision et les responsables politiques pèsent souvent plus lourd que les réseaux eux-mêmes.</p>
+  <p>Une troisième piste vient de <strong>Yochai Benkler</strong> et ses collègues (<em>Network Propaganda</em>, 2018) : aux États-Unis, un ensemble de médias très partisans, autour de la chaîne Fox News, a pesé plus lourd que les réseaux sociaux ou les trolls russes.</p>
 {/snippet}
 
 {#snippet movement()}
   <p>En 2011, pendant les <strong>printemps arabes</strong>, les réseaux sociaux ont aidé à rassembler des foules immenses, en Tunisie ou sur la place Tahrir, en Égypte.</p>
-  <p class="author">📚 <strong>Zeynep Tufekci</strong>, sociologue turque, était sur place. Dans <em>Twitter and Tear Gas</em> (« Twitter et gaz lacrymogène », 2017), elle observe un paradoxe.</p>
+  <p class="author">📚 <strong>Zeynep Tufekci</strong>, sociologue turco-américaine, a enquêté sur le terrain, en Égypte puis en Turquie. Dans <em>Twitter and Tear Gas</em> (« Twitter et gaz lacrymogène », 2017), elle observe un paradoxe.</p>
   <p>Avant, organiser une grande manifestation demandait des mois de travail : réunions, tracts, réseaux de bénévoles. En faisant ce travail, un mouvement apprenait à décider ensemble, à négocier, à tenir dans la durée. Avec les réseaux, on rassemble des milliers de personnes <strong>en quelques jours</strong>, mais sans avoir construit ces capacités.</p>
   <p>Résultat : des mouvements spectaculaires, mais souvent fragiles quand il faut ensuite s’accorder sur des demandes ou peser sur une élection.</p>
 {/snippet}
@@ -93,9 +93,9 @@
 {/snippet}
 
 {#snippet surveillance()}
-  <p class="author">📚 <strong>Shoshana Zuboff</strong>, professeure à Harvard, <em>L’âge du capitalisme de surveillance</em> (2019) : les géants du numérique ne se contentent pas de récolter nos données pour la publicité (voir le module « Le gratuit »). Ils cherchent à <strong>prédire</strong> nos comportements, puis à les <strong>orienter</strong>. Pour elle, c’est une menace pour notre libre arbitre, donc pour la démocratie.</p>
-  <p class="author">📚 <strong>Antoinette Rouvroy</strong>, juriste et philosophe à l’Université de Namur, parle de « gouvernementalité algorithmique » : on ne nous convainc plus avec des arguments qu’on pourrait discuter, on ajuste ce qui nous entoure pour orienter nos choix, sans débat.</p>
-  <p>Une autre lecture : pour le chercheur <strong>Tim Hwang</strong>, passé par Google (<em>Subprime Attention Crisis</em>, 2020), la publicité ciblée marche bien moins qu’on ne le dit. Beaucoup d’annonces ne sont jamais vraiment regardées, les mesures d’audience sont gonflées et la fraude est massive. Le pouvoir de ces entreprises de prédire et d’orienter nos comportements serait donc surtout un argument de vente.</p>
+  <p class="author">📚 <strong>Shoshana Zuboff</strong>, professeure à Harvard, <em>L’âge du capitalisme de surveillance</em> (2019, traduit en 2020) : les géants du numérique ne se contentent pas de récolter nos données pour la publicité (voir le module « Le gratuit »). Ils cherchent à <strong>prédire</strong> nos comportements, puis à les <strong>orienter</strong>. Pour elle, c’est une menace pour notre libre arbitre, donc pour la démocratie.</p>
+  <p class="author">📚 <strong>Antoinette Rouvroy</strong>, juriste et philosophe à l’Université de Namur, parle avec le philosophe Thomas Berns de « gouvernementalité algorithmique » : on ne nous convainc plus avec des arguments qu’on pourrait discuter, on ajuste ce qui nous entoure pour orienter nos choix, sans débat.</p>
+  <p>Une autre lecture : pour le chercheur <strong>Tim Hwang</strong>, passé par Google (<em>Subprime Attention Crisis</em>, 2020), la publicité ciblée marche bien moins qu’on ne le dit. Beaucoup d’annonces ne sont jamais vraiment regardées, les mesures d’audience sont gonflées et la fraude est massive. Pour lui, la valeur de cette publicité est surestimée, comme une bulle financière. Le pouvoir de prédire et d’orienter nos comportements serait donc moins grand que ce que ces entreprises promettent.</p>
 {/snippet}
 
 {#snippet technopolitics()}
@@ -103,7 +103,7 @@
   <ul class="list">
     <li>Ils possèdent des infrastructures essentielles : satellites, câbles, nuage informatique, IA.</li>
     <li>Ils s’allient aux États, en particulier les États-Unis et la Chine, qui s’affrontent aussi sur le terrain technologique.</li>
-    <li>Leurs dirigeants interviennent directement en politique : Elon Musk rachète Twitter en 2022, en change les règles, s’engage dans la campagne présidentielle américaine de 2024, puis dirige en 2025 une mission du gouvernement chargée de couper dans les dépenses publiques.</li>
+    <li>Leurs dirigeants interviennent directement en politique. Un exemple, postérieur au livre : Elon Musk rachète Twitter en 2022, en change les règles, s’engage dans la campagne présidentielle américaine de 2024, puis pilote en 2025 une mission du gouvernement chargée de couper dans les dépenses publiques.</li>
   </ul>
   <p>Elle parle de « guerre cognitive » : nos esprits et notre attention sont devenus un champ de bataille, et chacun de nous, en partageant, y participe sans le savoir.</p>
   <p class="note">Son vocabulaire guerrier est volontairement fort. D’autres chercheurs préfèrent parler d’influence plutôt que de guerre, et rappellent qu’on reste capables de résister.</p>
@@ -114,7 +114,7 @@
   <p>Deux affaires reviennent souvent :</p>
   <ul class="list">
     <li><strong>Cambridge Analytica (2018)</strong> : les données de jusqu’à 87 millions d’utilisateurs de Facebook ont servi à cibler des messages politiques. Le scandale est réel. Mais l’efficacité de ce ciblage « psychologique » est très discutée : beaucoup de chercheurs pensent qu’elle a été exagérée, notamment par l’entreprise elle-même, qui vendait ses services.</li>
-    <li><strong>Roumanie (2024)</strong> : un candidat peu connu arrive en tête du premier tour de la présidentielle, après une campagne massive sur TikTok. La Cour constitutionnelle <strong>annule l’élection</strong>, en s’appuyant sur des rapports des services de renseignement qui évoquent une ingérence étrangère. Une première en Europe, saluée par les uns comme une protection de la démocratie, critiquée par d’autres comme une décision prise sans que toutes les preuves soient rendues publiques.</li>
+    <li><strong>Roumanie (2024)</strong> : un candidat peu connu arrive en tête du premier tour de la présidentielle, après une campagne massive sur TikTok. La Cour constitutionnelle <strong>annule l’élection</strong>, en s’appuyant sur des rapports des services de renseignement qui évoquent une ingérence étrangère. Annuler une élection à cause d’une campagne en ligne : une première en Europe, saluée par les uns comme une protection de la démocratie, critiquée par d’autres comme une décision prise sans que toutes les preuves soient rendues publiques.</li>
   </ul>
 {/snippet}
 
