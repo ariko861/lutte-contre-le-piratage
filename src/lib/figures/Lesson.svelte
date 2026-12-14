@@ -92,7 +92,6 @@
     owe="En 2012, il est l’une des figures de la mobilisation contre SOPA, une loi américaine qui aurait permis de bloquer des sites entiers. La version anglaise de Wikipédia ferme une journée en protestation, et la loi est abandonnée."
     debate="Pour ses défenseurs, la recherche payée par l’argent public devrait être accessible à tous, et les poursuites étaient disproportionnées. Pour d’autres, il a enfreint la loi et les conditions d’accès, quelles que soient ses intentions. Sa mort a relancé le mouvement pour le libre accès aux publications scientifiques."
   />
-  <p class="note">Si tu traverses une période difficile, le Centre de prévention du suicide répond gratuitement, jour et nuit, au <strong>0800 32 123</strong>.</p>
 {/snippet}
 
 {#snippet snowden()}
@@ -170,5 +169,4 @@
     background: var(--accent-soft);
   }
   .rule ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; }
-  .note { color: var(--muted); margin: 0; }
 </style>
