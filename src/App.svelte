@@ -11,6 +11,7 @@
   import CodeLesson from './lib/code/Lesson.svelte'
   import LibreLesson from './lib/libre/Lesson.svelte'
   import SiteLesson from './lib/site/Lesson.svelte'
+  import DemocratieLesson from './lib/democratie/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { themes, savedTheme, applyTheme } from './themes.js'
   import { urlQuestions } from './data/url-questions.js'
@@ -127,6 +128,12 @@
           Lesson: GratuitLesson,
           questions: gratuitQuestions,
         },
+        {
+          id: 'democratie',
+          title: '🗳️ Démocratie et numérique',
+          desc: 'Bulles, mobilisations, plateformes toutes-puissantes : ce qu’en disent les chercheurs, et un jeu sans bonne réponse.',
+          Lesson: DemocratieLesson,
+        },
       ],
     },
     {
@@ -219,7 +226,7 @@
               {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
               <div class="actions">
                 <button class="btn ghost" onclick={() => lesson(m)}>Leçon</button>
-                <button class="btn" onclick={() => play(m)}>Jouer</button>
+                {#if m.questions}<button class="btn" onclick={() => play(m)}>Jouer</button>{/if}
               </div>
             </article>
           {/each}
@@ -227,7 +234,7 @@
       </section>
     {/each}
   {:else if screen === 'lesson'}
-    <current.Lesson onstart={() => play()} onback={() => (screen = 'home')} />
+    <current.Lesson onstart={current.questions ? () => play() : undefined} onback={() => (screen = 'home')} />
   {:else if screen === 'quiz'}
     {#key run}
       <Quiz questions={current.questions} onfinish={finish} />

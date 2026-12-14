@@ -52,6 +52,8 @@ Celles du module « Open source, failles et mises à jour » sont dans `src/data
 
 Celles du module « Comment marche ce site ? » sont dans `src/data/site-questions.js` ; elles réutilisent `choice` et `sort`. Certains extraits de code viennent du vrai code du site (`src/lib/site/source.js`) : si on modifie ce code, vérifier que les réponses restent justes.
 
+Le module « Démocratie et numérique » n'a pas de quiz noté : son jeu, sans bonne réponse, est dans la leçon (`src/lib/democratie/Moderation.svelte`).
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.

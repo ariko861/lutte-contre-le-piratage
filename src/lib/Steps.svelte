@@ -1,6 +1,7 @@
 <script>
   // Leçon découpée en étapes : une idée par écran, on avance à son rythme.
   // steps : [{ title, body }], où body est un snippet.
+  // Sans onstart (module sans quiz), la dernière étape ramène à l'accueil.
   import { tick } from 'svelte'
 
   let { title, steps, onstart, onback } = $props()
@@ -40,8 +41,10 @@
     {:else}
       <button class="btn ghost" onclick={() => go(i - 1)}>← Précédent</button>
     {/if}
-    {#if last}
+    {#if last && onstart}
       <button class="btn" onclick={onstart}>Je suis prêt·e, au quiz !</button>
+    {:else if last}
+      <button class="btn" onclick={onback}>Terminer</button>
     {:else}
       <button class="btn" onclick={() => go(i + 1)}>Suivant →</button>
     {/if}
