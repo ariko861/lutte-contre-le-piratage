@@ -64,8 +64,8 @@
 {#snippet https()}
   <p>Ton navigateur utilise ce principe dès qu’une adresse commence par <code>https://</code>. Grâce à la cryptographie à clé publique, il se met d’accord avec le site sur un code secret que l’espion ne peut pas deviner, puis chiffre toute la conversation avec lui.</p>
   <p class="note">Le schéma de la boîte et du cadenas, c’est ainsi que fonctionnait HTTPS jusqu’il y a quelques années. Aujourd’hui, le navigateur et le site fabriquent le code secret à deux, avec une variante plus astucieuse : le secret ne voyage même plus, pas même dans une boîte fermée.</p>
-  <p>Il reste un piège : et si l’espion envoyait <strong>son propre</strong> cadenas en se faisant passer pour la banque ? C’est pourquoi le site présente aussi un <strong>certificat</strong>, une sorte de carte d’identité signée par une autorité reconnue, que ton navigateur vérifie tout seul.</p>
-  <p class="note">Attention : <code>https://</code> garantit que personne ne peut lire ni modifier la conversation, pas que le site soit honnête. Un faux site de banque peut très bien être en <code>https://</code>. C’est d’ailleurs pour ça que Chrome n’affiche plus de cadenas depuis 2023 : trop de gens le prenaient pour un gage de confiance.</p>
+  <p>Il reste un piège : et si l’espion envoyait <strong>son propre</strong> cadenas en se faisant passer pour la banque ? C’est pourquoi le site présente aussi un <strong>certificat</strong>, une sorte de carte d’identité signée par une autorité reconnue, que ton navigateur vérifie tout seul. Elle prouve que tu parles bien au site de l’adresse affichée.</p>
+  <p class="note">Attention : <code>https://</code> garantit que personne ne peut lire ni modifier la conversation, pas que le site soit honnête ni que l’adresse soit la bonne. Un faux site de banque peut très bien être en <code>https://</code>. C’est d’ailleurs pour ça que Chrome n’affiche plus de cadenas depuis 2023 : trop de gens le prenaient pour un gage de confiance.</p>
 {/snippet}
 
 {#snippet today()}

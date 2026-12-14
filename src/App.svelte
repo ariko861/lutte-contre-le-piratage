@@ -193,20 +193,25 @@
   applyTheme(theme)
 
   const bestKey = (m) => `lcp.best.${m.id}`
+  // Le meilleur score est noté « points/maximum », par exemple « 800/1000 ».
+  function readBest(m) {
+    const [score, max] = (localStorage.getItem(bestKey(m)) ?? '').split('/').map(Number)
+    return max ? { score, max } : null
+  }
 
   let screen = $state('home') // home | lesson | quiz | results
   let current = $state(modules[0])
   let result = $state(null)
-  let best = $state(Object.fromEntries(modules.map((m) => [m.id, Number(localStorage.getItem(bestKey(m))) || 0])))
+  let best = $state(Object.fromEntries(modules.map((m) => [m.id, readBest(m)])))
   let newRecord = $state(false)
   let run = $state(0) // change à chaque partie pour réinitialiser le quiz
 
   function finish(r) {
     result = r
-    newRecord = r.score > best[current.id]
+    newRecord = r.score > (best[current.id]?.score ?? 0)
     if (newRecord) {
-      best[current.id] = r.score
-      localStorage.setItem(bestKey(current), String(r.score))
+      best[current.id] = { score: r.score, max: r.max }
+      localStorage.setItem(bestKey(current), `${r.score}/${r.max}`)
     }
     screen = 'results'
   }
@@ -269,7 +274,7 @@
               <h3>{m.title}</h3>
               {#if m.experimental}<p class="badge">🧪 En test</p>{/if}
               <p>{m.desc}</p>
-              {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
+              {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id].score} / {best[m.id].max} pts</strong></p>{/if}
               <div class="actions">
                 <button class="btn ghost" onclick={() => lesson(m)}>Leçon</button>
                 {#if m.questions || m.quiz}<button class="btn" onclick={() => play(m)}>Jouer</button>{/if}
@@ -288,7 +293,7 @@
   {:else if screen === 'results'}
     <section class="card results">
       <h2>Résultat : {current.title}</h2>
-      <p class="big">{result.score} pts</p>
+      <p class="big">{result.score} / {result.max} pts</p>
       <p>{result.correct} bonne{result.correct > 1 ? 's' : ''} réponse{result.correct > 1 ? 's' : ''} sur {result.total}</p>
       {#if newRecord}<p class="record">🏆 Nouveau record !</p>{/if}
       <p>{message(result)}</p>

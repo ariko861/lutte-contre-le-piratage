@@ -7,12 +7,9 @@
   import Choice from './web/Choice.svelte'
   import Sort from './central/Sort.svelte'
 
-  // 100 points par bonne réponse, +25 par bonne réponse d'affilée (bonus max 100).
-  // Une réponse partielle (fraction entre 0 et 1) rapporte sa part des 100 points, sans bonus,
-  // et casse la série.
+  // 100 points par bonne réponse. Une réponse partielle (fraction entre 0 et 1)
+  // rapporte sa part des 100 points.
   const BASE = 100
-  const STREAK_STEP = 25
-  const STREAK_MAX = 100
 
   const components = {
     pick: DomainPick,
@@ -28,7 +25,6 @@
 
   let index = $state(0)
   let score = $state(0)
-  let streak = $state(0)
   let correctCount = $state(0)
   let answered = $state(false)
   let lastCorrect = $state(false)
@@ -37,26 +33,21 @@
   let question = $derived(questions[index])
   let Current = $derived(components[question.type])
   let isLast = $derived(index === questions.length - 1)
+  const max = questions.length * BASE
 
   // result : true / false, ou une fraction entre 0 et 1.
   function onanswer(result) {
     const ratio = Number(result)
     answered = true
     lastCorrect = ratio === 1
-    if (lastCorrect) {
-      lastPoints = BASE + Math.min(streak * STREAK_STEP, STREAK_MAX)
-      streak += 1
-      correctCount += 1
-    } else {
-      lastPoints = Math.round(BASE * ratio)
-      streak = 0
-    }
+    if (lastCorrect) correctCount += 1
+    lastPoints = Math.round(BASE * ratio)
     score += lastPoints
   }
 
   function next() {
     if (isLast) {
-      onfinish({ score, correct: correctCount, total: questions.length })
+      onfinish({ score, max, correct: correctCount, total: questions.length })
       return
     }
     index += 1
@@ -67,8 +58,7 @@
 <section class="card">
   <header class="hud">
     <span>Question {index + 1} / {questions.length}</span>
-    <span class="streak" class:hot={streak >= 2}>🔥 {streak}</span>
-    <span class="score">{score} pts</span>
+    <span class="score">{score} / {max} pts</span>
   </header>
   <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow={index + (answered ? 1 : 0)}>
     <div style:width="{((index + (answered ? 1 : 0)) / questions.length) * 100}%"></div>
@@ -101,8 +91,6 @@
     font-weight: 600;
   }
   .score { font-variant-numeric: tabular-nums; }
-  .streak { color: var(--muted); transition: transform 0.2s; }
-  .streak.hot { color: var(--warn); transform: scale(1.15); }
   .progress {
     height: 6px;
     border-radius: 3px;

@@ -49,16 +49,16 @@ export const siteQuestions = [
     type: 'choice',
     context: 'Les règles du score de ce quiz, dans le code :',
     code: scoreCode,
-    prompt: 'Ta première bonne réponse rapporte 100 points. Combien rapporte la deuxième, juste après ?',
-    options: [{ t: '100' }, { t: '125', ok: true }, { t: '200' }, { t: '25' }],
+    prompt: 'Tu trouves la moitié de la bonne réponse. Combien de points gagnes-tu ?',
+    options: [{ t: '0' }, { t: '50', ok: true }, { t: '100' }],
     explanation:
-      '100 points de base, plus 25 parce que c’est ta deuxième bonne réponse d’affilée. La troisième en rapportera 150, et le bonus s’arrête à +100. Regarde les points affichés après chaque réponse : le code dit vrai.',
+      'Une réponse partielle rapporte sa part des 100 points : la moitié, c’est 50. Regarde les points affichés après chaque réponse : le code dit vrai.',
   },
   {
     type: 'choice',
     prompt: 'Une seule de ces lignes n’est pas dans le code de ce site. Laquelle ?',
     options: [
-      { t: 'localStorage.setItem(bestKey(current), String(r.score))' },
+      { t: 'localStorage.setItem(bestKey(current), `${r.score}/${r.max}`)' },
       { t: 'fetch("https://serveur.example/scores", { method: "POST", body: score })', ok: true },
       { t: 'if (ratio === 1) return \'Sans faute ! Les pirates vont devoir se lever tôt.\'' },
     ],

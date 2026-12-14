@@ -91,12 +91,12 @@ export const codesQuestions = [
     context: 'Tu reçois un SMS qui t’envoie sur une page « bpost » pour payer des frais de livraison. L’adresse commence bien par https://, et ton navigateur indique une connexion sécurisée.',
     prompt: 'Que te garantit ce https:// ?',
     options: [
-      { t: 'Que la conversation entre toi et ce site est chiffrée, rien de plus', ok: true },
+      { t: 'Que la conversation avec le site dont l’adresse est affichée est chiffrée, rien de plus', ok: true },
       { t: 'Que le site appartient vraiment à bpost' },
       { t: 'Que le site a été vérifié par la police' },
     ],
     explanation:
-      'https:// veut dire « personne ne peut lire la conversation », pas « site honnête ». Un escroc l’obtient pour son faux site en quelques minutes : c’est pour ça que Chrome n’affiche plus de cadenas depuis 2023. Ce qui compte, c’est l’adresse : lis le vrai nom de domaine.',
+      'https:// veut dire « personne ne peut lire la conversation, et tu parles bien au site de cette adresse ». Mais si l’adresse est bpost-frais.com au lieu de bpost.be, tu parles… au site de l’escroc. Il obtient son https:// en quelques minutes : c’est pour ça que Chrome n’affiche plus de cadenas depuis 2023. Ce qui compte, c’est l’adresse : lis le vrai nom de domaine.',
   },
   {
     type: 'choice',
@@ -107,7 +107,7 @@ export const codesQuestions = [
       { t: 'La banque t’appelle pour confirmer' },
     ],
     explanation:
-      'Le certificat est une sorte de carte d’identité du site. Ton navigateur vérifie qu’il est bien signé et qu’il correspond à l’adresse visitée. S’il y a un problème, il affiche un grand avertissement : ne passe pas outre.',
+      'Le certificat est une sorte de carte d’identité du site. Ton navigateur vérifie qu’il est bien signé et qu’il correspond à l’adresse visitée : un espion ne peut donc pas se faire passer pour bpost.be. Mais il prouve seulement « je suis bien cette adresse », pas « je suis honnête » : c’est la question précédente. S’il y a un problème, le navigateur affiche un grand avertissement : ne passe pas outre.',
   },
   {
     type: 'sort',

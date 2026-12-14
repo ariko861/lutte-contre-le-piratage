@@ -23,7 +23,7 @@ function excerpt(source, start, end) {
 export const messageCode = excerpt(appSource, 'function message(r)', '  }')
 
 // Les règles du score
-export const scoreCode = excerpt(quizSource, '// 100 points par bonne réponse', 'const STREAK_MAX')
+export const scoreCode = excerpt(quizSource, '// 100 points par bonne réponse', 'const BASE')
 
 // La ligne qui garde le meilleur score
 export const saveCode = excerpt(appSource, 'localStorage.setItem(bestKey', 'localStorage.setItem(bestKey')
