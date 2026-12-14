@@ -64,6 +64,7 @@
       {/each}
     </tbody>
   </table>
+  <p class="note">À côté de l’adresse, Firefox et Safari affichent un cadenas 🔒 pour les sites en <code>https://</code>. Chrome l’a remplacé en 2023 par une icône de réglages : trop de gens prenaient le cadenas pour un gage de confiance.</p>
 {/snippet}
 
 {#snippet cookies()}
@@ -83,7 +84,7 @@
 
 {#snippet remember()}
   <div class="rule">
-    <p>Le cadenas veut dire <strong>« conversation chiffrée »</strong>, pas <strong>« site honnête »</strong> : un site d’arnaque peut avoir le sien en quelques minutes.</p>
+    <p><code>https://</code> (et le cadenas, dans les navigateurs qui l’affichent) veut dire <strong>« conversation chiffrée »</strong>, pas <strong>« site honnête »</strong> : un site d’arnaque peut l’avoir en quelques minutes.</p>
     <p>Ne tape jamais un mot de passe sur un site en <code>http://</code>, et si le navigateur affiche <strong>« Votre connexion n’est pas privée »</strong>, ne continue pas.</p>
   </div>
   <p class="note">Ton adresse IP n’est pas un secret : un message qui te l’affiche en disant « vous êtes piraté » est une arnaque.</p>
@@ -94,7 +95,7 @@
   steps={[
     { title: 'Un serveur, c’est quoi ?', body: server },
     { title: 'Le voyage d’une page web', body: trip },
-    { title: 'Le « s » de https et le cadenas 🔒', body: https },
+    { title: 'Le « s » de https', body: https },
     { title: 'Les cookies : comment un site se souvient de toi', body: cookies },
     { title: 'À retenir', body: remember },
   ]}

@@ -81,8 +81,8 @@ export const webQuestions = [
   },
   {
     type: 'choice',
-    context: 'La barre d’adresse affiche un cadenas 🔒 devant https://…',
-    prompt: 'Qu’est-ce que ce cadenas garantit ?',
+    context: 'L’adresse du site commence par https://, et ton navigateur affiche un cadenas 🔒.',
+    prompt: 'Qu’est-ce que ce https:// garantit ?',
     options: [
       { t: 'Que le site est honnête' },
       { t: 'Que le site a été vérifié par ta banque ou par la police' },
@@ -90,7 +90,7 @@ export const webQuestions = [
       { t: 'Que le site ne contient pas de virus' },
     ],
     explanation:
-      'Le cadenas veut seulement dire que personne ne peut lire les échanges en route. Un site d’arnaque peut avoir son cadenas en quelques minutes, gratuitement : il protège alors… ta conversation avec l’escroc.',
+      'https:// veut seulement dire que personne ne peut lire les échanges en route. Un site d’arnaque peut l’obtenir en quelques minutes, gratuitement : il protège alors… ta conversation avec l’escroc. C’est pour ça que Chrome n’affiche plus de cadenas depuis 2023.',
   },
   {
     type: 'choice',
