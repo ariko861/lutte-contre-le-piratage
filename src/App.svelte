@@ -2,6 +2,8 @@
   import UrlLesson from './lib/url/Lesson.svelte'
   import EmailLesson from './lib/email/Lesson.svelte'
   import WebLesson from './lib/web/Lesson.svelte'
+  import BddLesson from './lib/bdd/Lesson.svelte'
+  import MdpLesson from './lib/mdp/Lesson.svelte'
   import CentralLesson from './lib/central/Lesson.svelte'
   import IaLesson from './lib/ia/Lesson.svelte'
   import DonneesLesson from './lib/donnees/Lesson.svelte'
@@ -13,6 +15,8 @@
   import { urlQuestions } from './data/url-questions.js'
   import { emailQuestions } from './data/email-questions.js'
   import { webQuestions } from './data/web-questions.js'
+  import { bddQuestions } from './data/bdd-questions.js'
+  import { mdpQuestions } from './data/mdp-questions.js'
   import { centralQuestions } from './data/central-questions.js'
   import { iaQuestions } from './data/ia-questions.js'
   import { donneesQuestions } from './data/donnees-questions.js'
@@ -47,6 +51,20 @@
           Lesson: WebLesson,
           questions: webQuestions,
         },
+        {
+          id: 'bdd',
+          title: '🗄️ Tes données dans les bases de données',
+          desc: 'Où vont tes données quand tu crées un compte, ce qu’est une fuite, et ce que le RGPD te permet.',
+          Lesson: BddLesson,
+          questions: bddQuestions,
+        },
+        {
+          id: 'mdp',
+          title: '🔑 Mots de passe et double vérification',
+          desc: 'Comment les pirates trouvent un mot de passe, et comment rendre ton compte imprenable.',
+          Lesson: MdpLesson,
+          questions: mdpQuestions,
+        },
       ],
     },
     {
@@ -70,19 +88,6 @@
       ],
     },
     {
-      title: 'Qui contrôle nos outils ?',
-      desc: 'Le côté politique du numérique : à qui on confie nos échanges.',
-      modules: [
-        {
-          id: 'central',
-          title: '🏢 Centralisation : qui tient les clés ?',
-          desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
-          Lesson: CentralLesson,
-          questions: centralQuestions,
-        },
-      ],
-    },
-    {
       title: 'Comprendre le code',
       desc: 'La logique commune à tous les programmes, pour comprendre ensuite d’où viennent les failles.',
       modules: [
@@ -99,6 +104,19 @@
           desc: 'Les briques partagées du numérique, ce qu’est une faille, et pourquoi mettre à jour vite.',
           Lesson: LibreLesson,
           questions: libreQuestions,
+        },
+      ],
+    },
+    {
+      title: 'Qui contrôle nos outils ?',
+      desc: 'Le côté politique du numérique : à qui on confie nos échanges.',
+      modules: [
+        {
+          id: 'central',
+          title: '🏢 Centralisation : qui tient les clés ?',
+          desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
+          Lesson: CentralLesson,
+          questions: centralQuestions,
         },
       ],
     },
