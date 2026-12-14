@@ -147,6 +147,9 @@
 
 <main>
   <header class="top">
+    {#if theme === 'henallux'}
+      <img class="logo" src="{import.meta.env.BASE_URL}logo-henallux.png" alt="Hénallux, Haute École de Namur-Liège-Luxembourg" width="64" height="68" />
+    {/if}
     <button class="brand" onclick={() => (screen = 'home')}>🛡️ Luttons contre le piratage</button>
     <label class="theme">
       Thème
@@ -211,6 +214,14 @@
     justify-content: space-between;
     margin-bottom: 1.5rem;
   }
+  /* Logo de la charte, sans modification ; marge = zone d'exclusion */
+  .logo {
+    display: block;
+    width: 64px;
+    height: auto;
+    margin: 0.5rem;
+  }
+  .logo + .brand { margin-right: auto; }
   .theme {
     display: flex;
     gap: 0.4rem;

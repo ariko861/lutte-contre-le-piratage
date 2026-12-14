@@ -175,7 +175,7 @@ pre.code {
   --brand: #0086c9; /* bleu Hénallux */
   --bg: light-dark(#e6e7e8, #15212c);
   --surface: light-dark(#ffffff, #1d2c3a);
-  --text: light-dark(#3b3f48, #e8edf2);
+  --text: light-dark(#333333, #e8edf2); /* noir 80 % */
   --muted: light-dark(#555b68, #a3b3c2);
   --line: light-dark(#d5d7da, #2c3f50);
   --line-strong: light-dark(#8fa9ab, #4d6a82);
@@ -206,3 +206,8 @@ pre.code {
 [data-theme='henallux'] main { padding-top: 2.5rem; }
 
 [data-theme='henallux'] .card { border-top: 4px solid var(--brand); }
+
+/* Ombre portée autorisée par la charte pour le contraste sur fond sombre */
+@media (prefers-color-scheme: dark) {
+  [data-theme='henallux'] .logo { filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6)); }
+}
