@@ -107,6 +107,17 @@ export const siteQuestions = [
   },
   {
     type: 'choice',
+    prompt: 'Quelle est la grande différence entre un cookie et le carnet du navigateur (localStorage) ?',
+    options: [
+      { t: 'Aucune, ce sont deux noms pour la même chose' },
+      { t: 'Le cookie est renvoyé au serveur à chaque visite, le carnet reste dans ton navigateur', ok: true },
+      { t: 'Le carnet est envoyé au serveur, le cookie reste dans ton navigateur' },
+    ],
+    explanation:
+      'Le cookie est comme un badge : ton navigateur le présente au site à chaque demande, et le site te reconnaît. Le carnet, lui, ne quitte pas ton navigateur. Ce site n’utilise que le carnet : il n’a pas besoin de te reconnaître.',
+  },
+  {
+    type: 'choice',
     context: 'Les bonnes réponses de ce quiz sont dans le programme que ton navigateur a téléchargé.',
     prompt: 'Une banque pourrait-elle vérifier ton code secret de la même façon, dans ton navigateur ?',
     options: [

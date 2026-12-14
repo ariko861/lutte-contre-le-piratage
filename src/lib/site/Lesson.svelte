@@ -26,6 +26,7 @@
     <li><strong>Le panier pique-nique</strong> : tout est livré d’un coup, au début. Ensuite, tu te sers sans rien redemander. C’est ainsi que fonctionne ce site.</li>
   </ul>
   <p>Les leçons, les quiz, les réponses, les explications : tout est arrivé dans ton navigateur à la seconde où tu as ouvert la page.</p>
+  <p class="note">Beaucoup d’applis mélangent les deux. Gmail, WhatsApp Web ou ta banque en ligne téléchargent elles aussi un programme au départ, mais elles continuent ensuite à échanger avec leur serveur : tes nouveaux messages, ton solde du jour. Ce site, lui, n’a plus rien à redemander.</p>
 {/snippet}
 
 {#snippet downloads()}
@@ -78,6 +79,16 @@
   <p>Personne d’autre ne voit ce carnet, pas même la personne qui a créé ce site. En contrepartie, si tu effaces les données de ton navigateur, ou si tu changes d’appareil, ton score repart à zéro.</p>
 {/snippet}
 
+{#snippet cookies()}
+  <p>Un <strong>cookie</strong> ressemble à ce carnet, avec une grande différence : c’est une petite étiquette que le site dépose dans ton navigateur, et que ton navigateur lui <strong>renvoie à chaque visite</strong>. Comme un badge qu’on présente à l’entrée : le site sait que c’est toi qui reviens.</p>
+  <ul class="pair">
+    <li><strong>Le carnet</strong> (<code>localStorage</code>) : reste dans ton navigateur, le serveur ne le voit pas.</li>
+    <li><strong>Le cookie</strong> : repart vers le serveur, à chaque demande.</li>
+  </ul>
+  <p>Les cookies servent à rester connecté·e, à garder un panier d’achats… ou à te suivre de site en site pour la publicité. C’est pour ces derniers qu’on te demande « Accepter les cookies ? ».</p>
+  <p class="note">Le programme de ce site ne dépose aucun cookie : il n’a ni compte à retenir, ni visiteur à suivre.</p>
+{/snippet}
+
 {#snippet visible()}
   <p>Le revers du panier : ce qui est dedans, tu peux le regarder. Les bonnes réponses du quiz sont dans le programme téléchargé. Quelqu’un de curieux pourrait les y trouver, et tricher. Ici, ce n’est pas grave : il n’y a rien à gagner. Et le code de ce site est de toute façon publié.</p>
   <p>Mais pour un site sérieux, c’est une règle de base : <strong>tout ce qui arrive dans ton navigateur peut être lu</strong>. Ta banque ne t’envoie donc jamais ton code secret pour le comparer chez toi : elle le vérifie <strong>sur son serveur</strong>, à l’abri.</p>
@@ -105,6 +116,7 @@
     { title: 'Traduit et compacté', body: compact },
     { title: 'Ensuite, plus un mot au serveur', body: silence },
     { title: 'Ton score reste chez toi', body: scores },
+    { title: 'Et les cookies ?', body: cookies },
     { title: 'Le revers : tout est visible', body: visible },
     { title: 'À retenir', body: remember },
   ]}
