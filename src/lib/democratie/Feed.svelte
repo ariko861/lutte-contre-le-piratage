@@ -4,7 +4,7 @@
   import { flip } from 'svelte/animate'
 
   const posts = [
-    { who: 'Ta sœur', close: true, age: 20, reactions: 14, text: 'Le chat a encore dormi dans le panier à linge 😺' },
+    { who: 'Ta sœur', close: true, age: 480, reactions: 14, text: 'Le chat a encore dormi dans le panier à linge 😺' },
     { who: 'Le Journal de ta région', close: false, age: 45, reactions: 85, text: 'Travaux : la rue principale fermée trois semaines.' },
     { who: 'Page « Ras-le-bol citoyen »', close: false, age: 300, reactions: 6400, text: 'ILS SE MOQUENT DE NOUS !!! Partagez avant que ce soit supprimé 😡' },
     { who: 'Un collègue', close: true, age: 10, reactions: 3, text: 'Quelqu’un pour un covoiturage vers Liège demain ?' },
