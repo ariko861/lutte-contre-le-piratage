@@ -40,6 +40,8 @@ Celles du module « Tes données dans les bases de données » sont dans `src/da
 
 Celles du module « Mots de passe et double vérification » sont dans `src/data/mdp-questions.js` ; elles réutilisent `choice` et `sort`.
 
+Celles du module « Le « gratuit » et tes données » sont dans `src/data/gratuit-questions.js` ; elles réutilisent `choice`, `sort` et `order`.
+
 Celles du module « Et l'IA dans tout ça ? » sont dans `src/data/ia-questions.js` ; elles réutilisent les types `choice`, `sort` et `pick`.
 
 Celles du module « L'IA, tes fichiers et tes e-mails » sont dans `src/data/donnees-questions.js` ; elles réutilisent les types `choice` et `sort`.

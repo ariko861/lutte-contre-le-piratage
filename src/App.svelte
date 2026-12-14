@@ -5,6 +5,7 @@
   import BddLesson from './lib/bdd/Lesson.svelte'
   import MdpLesson from './lib/mdp/Lesson.svelte'
   import CentralLesson from './lib/central/Lesson.svelte'
+  import GratuitLesson from './lib/gratuit/Lesson.svelte'
   import IaLesson from './lib/ia/Lesson.svelte'
   import DonneesLesson from './lib/donnees/Lesson.svelte'
   import CodeLesson from './lib/code/Lesson.svelte'
@@ -18,6 +19,7 @@
   import { bddQuestions } from './data/bdd-questions.js'
   import { mdpQuestions } from './data/mdp-questions.js'
   import { centralQuestions } from './data/central-questions.js'
+  import { gratuitQuestions } from './data/gratuit-questions.js'
   import { iaQuestions } from './data/ia-questions.js'
   import { donneesQuestions } from './data/donnees-questions.js'
   import { codeQuestions } from './data/code-questions.js'
@@ -117,6 +119,13 @@
           desc: 'E-mail ou WhatsApp : pourquoi dépendre d’une seule entreprise pose problème.',
           Lesson: CentralLesson,
           questions: centralQuestions,
+        },
+        {
+          id: 'gratuit',
+          title: '💸 Le « gratuit » et tes données',
+          desc: 'Qui paie les services gratuits, comment se construit ton profil, et comment limiter le pistage.',
+          Lesson: GratuitLesson,
+          questions: gratuitQuestions,
         },
       ],
     },
