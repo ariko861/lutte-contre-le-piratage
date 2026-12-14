@@ -5,8 +5,8 @@
   // Sources principales : D. Cardon, La démocratie Internet (2010) ; E. Pariser, The Filter Bubble (2011) ;
   // A. Bruns, Are Filter Bubbles Real? (2019) ; Guess, Nyhan et al., Science et Nature (juillet 2023) ;
   // Y. Benkler et al., Network Propaganda (2018) ; H. Mercier, Not Born Yesterday (2020) ;
-  // G. Bronner, Apocalypse cognitive (2021) ; Z. Tufekci, Twitter and Tear Gas (2017) ;
-  // S. Zuboff, L'âge du capitalisme de surveillance (2019) ; C. Doctorow, How to Destroy Surveillance Capitalism (2020) ;
+  // G. Bronner, La démocratie des crédules (2013) et Apocalypse cognitive (2021) ; Z. Tufekci, Twitter and Tear Gas (2017) ;
+  // S. Zuboff, L'âge du capitalisme de surveillance (2019) ; T. Hwang, Subprime Attention Crisis (2020) ;
   // A. Rouvroy et T. Berns, « Gouvernementalité algorithmique et perspectives d'émancipation », Réseaux (2013) ;
   // A. Mhalla, Technopolitique (2024) ; L. Lessig, Code and Other Laws of Cyberspace (1999) ;
   // E. Morozov, Pour tout résoudre, cliquez ici (2014) ; Cour constitutionnelle de Roumanie, 6 décembre 2024.
@@ -53,7 +53,7 @@
 {#snippet bubble()}
   <p>En 2011, <strong>Eli Pariser</strong> lance une idée qui a fait le tour du monde : la <strong>bulle de filtre</strong>. En nous montrant ce qui nous plaît, les algorithmes nous enfermeraient avec des gens qui pensent comme nous. Chaque camp vivrait dans sa bulle, sans plus jamais croiser d’avis contraire.</p>
   <p>C’est comme si ton marchand de journaux ne te tendait plus que le journal qui confirme tes opinions, sans que tu le saches.</p>
-  <p>L’idée est intuitive. Mais est-elle vraie ? On l’a vérifiée.</p>
+  <p>L’idée est intuitive. Mais est-elle exacte ? Elle a été vérifiée.</p>
 {/snippet}
 
 {#snippet studies()}
@@ -69,16 +69,17 @@
 
 {#snippet credulous()}
   <p>Derrière les bulles, il y a une autre question : sommes-nous faciles à manipuler ?</p>
-  <p class="author">📚 <strong>Hugo Mercier</strong>, chercheur en sciences cognitives, <em>Not Born Yesterday</em> (« Pas né d’hier », 2020) : nous sommes plutôt méfiants. Nous croyons surtout ce qui confirme ce que nous pensions déjà, et la propagande change rarement les opinions.</p>
-  <p class="author">📚 <strong>Gérald Bronner</strong>, sociologue, <em>Apocalypse cognitive</em> (2021) : nos biais (aimer ce qui fait peur, ce qui scandalise, ce qui confirme) sont anciens, mais le flot d’informations et les plateformes les exploitent comme jamais.</p>
-  <p>Les deux peuvent être vrais en partie. Les chercheurs <strong>Yochai Benkler</strong> et ses collègues (<em>Network Propaganda</em>, 2018) ajoutent que la télévision et les responsables politiques pèsent souvent plus lourd que les réseaux eux-mêmes.</p>
+  <p class="author">📚 <strong>Hugo Mercier</strong>, chercheur en sciences cognitives, <em>Not Born Yesterday</em> (« Pas né d’hier », 2020) : nous sommes plutôt méfiants. Nous jugeons <strong>qui parle</strong> (est-il compétent ? a-t-il intérêt à me tromper ?) et <strong>ce qu’il dit</strong> (est-ce cohérent avec ce que je sais ?). C’est pourquoi la propagande et les campagnes électorales changent rarement les opinions. Et beaucoup de fausses informations sont partagées sans qu’on y croie vraiment : pour amuser, pour montrer de quel côté on est, ou parce qu’y croire ne coûte rien.</p>
+  <p class="author">📚 <strong>Gérald Bronner</strong>, sociologue, <em>La démocratie des crédules</em> (2013) et <em>Apocalypse cognitive</em> (2021) : sur internet, n’importe qui peut proposer son explication du monde, et les plus motivés (souvent les plus convaincus) publient bien plus que les sceptiques. Sur certains sujets, ce sont donc eux qu’on trouve en premier. Or notre cerveau est attiré par ce qui fait peur, ce qui scandalise, ce qui confirme. Ces biais sont anciens, mais des plateformes qui vivent de notre attention les exploitent comme jamais.</p>
+  <p class="note">On reproche parfois à Bronner d’expliquer les croyances surtout par nos biais, et pas assez par des causes sociales, comme la méfiance envers des institutions qui ont parfois menti.</p>
+  <p>Une troisième piste vient de <strong>Yochai Benkler</strong> et ses collègues (<em>Network Propaganda</em>, 2018) : aux États-Unis, la télévision et les responsables politiques pèsent souvent plus lourd que les réseaux eux-mêmes.</p>
 {/snippet}
 
 {#snippet movement()}
   <p>En 2011, pendant les <strong>printemps arabes</strong>, les réseaux sociaux ont aidé à rassembler des foules immenses, en Tunisie ou sur la place Tahrir, en Égypte.</p>
   <p class="author">📚 <strong>Zeynep Tufekci</strong>, sociologue turque, était sur place. Dans <em>Twitter and Tear Gas</em> (« Twitter et gaz lacrymogène », 2017), elle observe un paradoxe.</p>
   <p>Avant, organiser une grande manifestation demandait des mois de travail : réunions, tracts, réseaux de bénévoles. En faisant ce travail, un mouvement apprenait à décider ensemble, à négocier, à tenir dans la durée. Avec les réseaux, on rassemble des milliers de personnes <strong>en quelques jours</strong>, mais sans avoir construit ces capacités.</p>
-  <p>Résultat : des mouvements spectaculaires, mais souvent fragiles quand il faut ensuite s’accorder sur des demandes ou peser sur une élection. Une comparaison : c’est comme gravir une montagne en hélicoptère. Tu arrives vite au sommet, mais sans l’entraînement de ceux qui ont grimpé à pied.</p>
+  <p>Résultat : des mouvements spectaculaires, mais souvent fragiles quand il faut ensuite s’accorder sur des demandes ou peser sur une élection.</p>
 {/snippet}
 
 {#snippet noise()}
@@ -94,7 +95,7 @@
 {#snippet surveillance()}
   <p class="author">📚 <strong>Shoshana Zuboff</strong>, professeure à Harvard, <em>L’âge du capitalisme de surveillance</em> (2019) : les géants du numérique ne se contentent pas de récolter nos données pour la publicité (voir le module « Le gratuit »). Ils cherchent à <strong>prédire</strong> nos comportements, puis à les <strong>orienter</strong>. Pour elle, c’est une menace pour notre libre arbitre, donc pour la démocratie.</p>
   <p class="author">📚 <strong>Antoinette Rouvroy</strong>, juriste et philosophe à l’Université de Namur, parle de « gouvernementalité algorithmique » : on ne nous convainc plus avec des arguments qu’on pourrait discuter, on ajuste ce qui nous entoure pour orienter nos choix, sans débat.</p>
-  <p>Critique : l’écrivain <strong>Cory Doctorow</strong> (2020) pense que Zuboff surestime ce pouvoir de manipulation, en reprenant les promesses que ces entreprises font à leurs clients publicitaires. Pour lui, le vrai problème, c’est leur <strong>taille</strong> : des monopoles qu’on ne peut pas quitter.</p>
+  <p>Une autre lecture : pour le chercheur <strong>Tim Hwang</strong>, passé par Google (<em>Subprime Attention Crisis</em>, 2020), la publicité ciblée marche bien moins qu’on ne le dit. Beaucoup d’annonces ne sont jamais vraiment regardées, les mesures d’audience sont gonflées et la fraude est massive. Le pouvoir de ces entreprises de prédire et d’orienter nos comportements serait donc surtout un argument de vente.</p>
 {/snippet}
 
 {#snippet technopolitics()}
@@ -122,7 +123,8 @@
   <ul class="list">
     <li><strong>À Taïwan</strong>, l’ancienne ministre du Numérique <strong>Audrey Tang</strong> a utilisé des plateformes de consultation qui mettent en avant les propositions qui <strong>rassemblent</strong> les différents camps, au lieu de celles qui divisent.</li>
     <li><strong>À Barcelone</strong>, le logiciel libre <strong>Decidim</strong> permet aux habitants de proposer et voter des projets. Il est aujourd’hui utilisé par des centaines de villes et d’institutions.</li>
-    <li>En Belgique, beaucoup de communes organisent des consultations et des budgets participatifs en ligne.</li>
+    <li><strong>En Belgique</strong>, à Gand, les habitants ont proposé puis voté en ligne des projets pour leur ville (le <em>Burgerbudget</em>). Le district d’Anvers confie chaque année plus de 2 millions d’euros aux idées de ses habitants (la <em>Burgerbegroting</em>). Et l’entreprise bruxelloise Go Vocal (ex-CitizenLab) fournit ce genre de plateformes à des centaines d’administrations.</li>
+    <li>La participation ne passe pas que par un écran : depuis 2021, des <strong>commissions délibératives</strong> du Parlement bruxellois réunissent des citoyens tirés au sort et des députés ; en Communauté germanophone, un <strong>conseil citoyen</strong> tiré au sort siège en permanence depuis 2019.</li>
   </ul>
   <p class="author">📚 Mais <strong>Evgeny Morozov</strong>, chercheur et essayiste, met en garde contre le « solutionnisme » (<em>Pour tout résoudre, cliquez ici</em>, 2014) : croire qu’une application peut régler un problème politique. Un outil de vote en ligne ne remplace ni le débat, ni la confiance, ni ceux qui ne sont pas connectés.</p>
 {/snippet}
