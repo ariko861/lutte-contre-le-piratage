@@ -52,6 +52,10 @@ Celles du module « Open source, failles et mises à jour » sont dans `src/data
 
 Celles du module « Comment marche ce site ? » sont dans `src/data/site-questions.js` ; elles réutilisent `choice` et `sort`. Certains extraits de code viennent du vrai code du site (`src/lib/site/source.js`) : si on modifie ce code, vérifier que les réponses restent justes.
 
+## Modules en test
+
+Un module marqué `experimental: true` dans `src/App.svelte` n'apparaît sur l'accueil qu'avec le lien `?mode=experimental`. Sa leçon est importée avec `load: () => import(…)` plutôt qu'avec un `import` en tête de fichier : elle est alors construite dans un fichier à part, que les autres visiteurs ne téléchargent pas. Le module est caché, pas secret : ce fichier reste sur le serveur. Pour le publier, retirer la marque.
+
 Le module « Démocratie et numérique » n'a pas de quiz noté : son jeu, sans bonne réponse, est dans la leçon (`src/lib/democratie/Moderation.svelte`).
 
 ## Licence

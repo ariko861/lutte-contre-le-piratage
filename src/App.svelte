@@ -11,7 +11,6 @@
   import CodeLesson from './lib/code/Lesson.svelte'
   import LibreLesson from './lib/libre/Lesson.svelte'
   import SiteLesson from './lib/site/Lesson.svelte'
-  import DemocratieLesson from './lib/democratie/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { themes, savedTheme, applyTheme } from './themes.js'
   import { urlQuestions } from './data/url-questions.js'
@@ -132,7 +131,8 @@
           id: 'democratie',
           title: '🗳️ Démocratie et numérique',
           desc: 'Bulles, mobilisations, plateformes toutes-puissantes : ce qu’en disent les chercheurs, et un jeu sans bonne réponse.',
-          Lesson: DemocratieLesson,
+          load: () => import('./lib/democratie/Lesson.svelte'),
+          experimental: true,
         },
       ],
     },
@@ -150,7 +150,15 @@
       ],
     },
   ]
-  const modules = sections.flatMap((s) => s.modules)
+
+  // Un module `experimental` n'apparaît qu'avec le lien `?mode=experimental`.
+  // Sa leçon est chargée à part (`load`) : les autres visiteurs ne la téléchargent pas.
+  // Caché, pas secret : le fichier reste sur le serveur.
+  const experimental = new URLSearchParams(location.search).get('mode') === 'experimental'
+  const shown = sections
+    .map((s) => ({ ...s, modules: s.modules.filter((m) => experimental || !m.experimental) }))
+    .filter((s) => s.modules.length)
+  const modules = shown.flatMap((s) => s.modules)
 
   let theme = $state(savedTheme())
   applyTheme(theme)
@@ -174,7 +182,8 @@
     screen = 'results'
   }
 
-  function lesson(m) {
+  async function lesson(m) {
+    if (m.load) m.Lesson ??= (await m.load()).default
     current = m
     screen = 'lesson'
   }
@@ -214,7 +223,7 @@
       <p>Des petits jeux pour comprendre comment fonctionne internet et repérer les arnaques avant qu’il ne soit trop tard.</p>
     </section>
 
-    {#each sections as s}
+    {#each shown as s}
       <section class="section">
         <h2>{s.title}</h2>
         <p class="section-desc">{s.desc}</p>
@@ -222,6 +231,7 @@
           {#each s.modules as m}
             <article class="card module">
               <h3>{m.title}</h3>
+              {#if m.experimental}<p class="badge">🧪 En test</p>{/if}
               <p>{m.desc}</p>
               {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
               <div class="actions">
@@ -318,6 +328,7 @@
   .module p { margin: 0; }
   .module .actions { margin-top: auto; }
   .best { color: var(--muted); }
+  .badge { color: var(--warn); font-size: 0.9rem; font-weight: 600; }
   .results { text-align: center; align-items: center; }
   .big {
     font-size: 3rem;
