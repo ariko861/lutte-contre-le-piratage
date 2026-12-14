@@ -127,6 +127,41 @@
           Lesson: GratuitLesson,
           questions: gratuitQuestions,
         },
+        {
+          id: 'democratie',
+          title: '🗳️ Démocratie et numérique',
+          desc: 'Bulles, mobilisations, plateformes toutes-puissantes : ce qu’en disent les chercheurs, et un jeu sans bonne réponse.',
+          load: () => import('./lib/democratie/Lesson.svelte'),
+          experimental: true,
+        },
+      ],
+    },
+    {
+      title: 'Culture : l’histoire du numérique',
+      desc: 'Les personnes et les idées qui ont fait nos outils.',
+      modules: [
+        {
+          id: 'pionniers',
+          title: '🧮 Les pionniers de l’informatique',
+          desc: 'Ada Lovelace, Alan Turing, Grace Hopper… de la machine à cartes perforées à la naissance d’internet.',
+          load: () => import('./lib/pionniers/Lesson.svelte'),
+          experimental: true,
+        },
+        {
+          id: 'codes',
+          title: '🔐 Codes secrets, de César à HTTPS',
+          desc: 'Casse le code de César, découvre Enigma et comprends le cadenas de ton navigateur.',
+          load: () => import('./lib/codes/Lesson.svelte'),
+          quiz: () => import('./data/codes-questions.js').then((q) => q.codesQuestions),
+          experimental: true,
+        },
+        {
+          id: 'figures',
+          title: '🧑‍💻 Les figures du web libre',
+          desc: 'Berners-Lee, Stallman, Torvalds, Swartz, Snowden… ce qu’on leur doit, et ce qui fait débat.',
+          load: () => import('./lib/figures/Lesson.svelte'),
+          experimental: true,
+        },
       ],
     },
     {
@@ -143,7 +178,16 @@
       ],
     },
   ]
-  const modules = sections.flatMap((s) => s.modules)
+
+  // Un module `experimental` n'apparaît qu'avec le lien `?mode=experimental`.
+  // Sa leçon (`load`) et son quiz éventuel (`quiz`) sont chargés à part :
+  // les autres visiteurs ne les téléchargent pas.
+  // Caché, pas secret : le fichier reste sur le serveur.
+  const experimental = new URLSearchParams(location.search).get('mode') === 'experimental'
+  const shown = sections
+    .map((s) => ({ ...s, modules: s.modules.filter((m) => experimental || !m.experimental) }))
+    .filter((s) => s.modules.length)
+  const modules = shown.flatMap((s) => s.modules)
 
   let theme = $state(savedTheme())
   applyTheme(theme)
@@ -167,12 +211,20 @@
     screen = 'results'
   }
 
-  function lesson(m) {
+  // Charge la leçon et le quiz d'un module en test, la première fois.
+  async function ready(m) {
+    if (m.load) m.Lesson ??= (await m.load()).default
+    if (m.quiz) m.questions ??= await m.quiz()
+  }
+
+  async function lesson(m) {
+    await ready(m)
     current = m
     screen = 'lesson'
   }
 
-  function play(m = current) {
+  async function play(m = current) {
+    await ready(m)
     current = m
     run += 1
     screen = 'quiz'
@@ -207,7 +259,7 @@
       <p>Des petits jeux pour comprendre comment fonctionne internet et repérer les arnaques avant qu’il ne soit trop tard.</p>
     </section>
 
-    {#each sections as s}
+    {#each shown as s}
       <section class="section">
         <h2>{s.title}</h2>
         <p class="section-desc">{s.desc}</p>
@@ -215,11 +267,12 @@
           {#each s.modules as m}
             <article class="card module">
               <h3>{m.title}</h3>
+              {#if m.experimental}<p class="badge">🧪 En test</p>{/if}
               <p>{m.desc}</p>
               {#if best[m.id]}<p class="best">Meilleur score : <strong>{best[m.id]} pts</strong></p>{/if}
               <div class="actions">
                 <button class="btn ghost" onclick={() => lesson(m)}>Leçon</button>
-                <button class="btn" onclick={() => play(m)}>Jouer</button>
+                {#if m.questions || m.quiz}<button class="btn" onclick={() => play(m)}>Jouer</button>{/if}
               </div>
             </article>
           {/each}
@@ -227,7 +280,7 @@
       </section>
     {/each}
   {:else if screen === 'lesson'}
-    <current.Lesson onstart={() => play()} onback={() => (screen = 'home')} />
+    <current.Lesson onstart={current.questions ? () => play() : undefined} onback={() => (screen = 'home')} />
   {:else if screen === 'quiz'}
     {#key run}
       <Quiz questions={current.questions} onfinish={finish} />
@@ -311,6 +364,7 @@
   .module p { margin: 0; }
   .module .actions { margin-top: auto; }
   .best { color: var(--muted); }
+  .badge { color: var(--warn); font-size: 0.9rem; font-weight: 600; }
   .results { text-align: center; align-items: center; }
   .big {
     font-size: 3rem;
