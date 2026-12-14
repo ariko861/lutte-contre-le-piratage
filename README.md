@@ -44,6 +44,8 @@ Celles du module « Les bases du code » sont dans `src/data/code-questions.js` 
 
 Celles du module « Open source, failles et mises à jour » sont dans `src/data/libre-questions.js` ; elles réutilisent `choice`, `sort` et `order`.
 
+Celles du module « Comment marche ce site ? » sont dans `src/data/site-questions.js` ; elles réutilisent `choice` et `sort`. Certains extraits de code viennent du vrai code du site (`src/lib/site/source.js`) : si on modifie ce code, vérifier que les réponses restent justes.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et redistribuer, en gardant la mention de licence.

@@ -7,6 +7,7 @@
   import DonneesLesson from './lib/donnees/Lesson.svelte'
   import CodeLesson from './lib/code/Lesson.svelte'
   import LibreLesson from './lib/libre/Lesson.svelte'
+  import SiteLesson from './lib/site/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { themes, savedTheme, applyTheme } from './themes.js'
   import { urlQuestions } from './data/url-questions.js'
@@ -17,6 +18,7 @@
   import { donneesQuestions } from './data/donnees-questions.js'
   import { codeQuestions } from './data/code-questions.js'
   import { libreQuestions } from './data/libre-questions.js'
+  import { siteQuestions } from './data/site-questions.js'
 
   // Les modules de la page d’accueil, rangés par section
   const sections = [
@@ -97,6 +99,19 @@
           desc: 'Les briques partagées du numérique, ce qu’est une faille, et pourquoi mettre à jour vite.',
           Lesson: LibreLesson,
           questions: libreQuestions,
+        },
+      ],
+    },
+    {
+      title: 'Et ce site, comment marche-t-il ?',
+      desc: 'Un coup d’œil dans les coulisses de la page que tu regardes.',
+      modules: [
+        {
+          id: 'site',
+          title: '🪞 Comment marche ce site ?',
+          desc: 'Un programme téléchargé en une fois, qui ne parle plus au serveur. Avec son vrai code.',
+          Lesson: SiteLesson,
+          questions: siteQuestions,
         },
       ],
     },
