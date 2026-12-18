@@ -11,6 +11,8 @@
   import CodeLesson from './lib/code/Lesson.svelte'
   import LibreLesson from './lib/libre/Lesson.svelte'
   import SiteLesson from './lib/site/Lesson.svelte'
+  import AppareilLesson from './lib/appareil/Lesson.svelte'
+  import OsLesson from './lib/os/Lesson.svelte'
   import Quiz from './lib/Quiz.svelte'
   import { themes, savedTheme, applyTheme } from './themes.js'
   import { urlQuestions } from './data/url-questions.js'
@@ -25,12 +27,14 @@
   import { codeQuestions } from './data/code-questions.js'
   import { libreQuestions } from './data/libre-questions.js'
   import { siteQuestions } from './data/site-questions.js'
+  import { appareilQuestions } from './data/appareil-questions.js'
+  import { osQuestions } from './data/os-questions.js'
 
   // Les modules de la page d’accueil, rangés par section
   const sections = [
     {
       title: 'L’indispensable pour te protéger',
-      desc: 'Comprendre internet et repérer les pièges les plus courants.',
+      desc: 'Repérer les pièges les plus courants, et protéger tes comptes et tes appareils.',
       modules: [
         {
           id: 'url',
@@ -47,13 +51,6 @@
           questions: emailQuestions,
         },
         {
-          id: 'web',
-          title: '🌐 Comment fonctionne internet',
-          desc: 'Serveurs, DNS, HTTPS : ce qui se passe quand tu ouvres une page.',
-          Lesson: WebLesson,
-          questions: webQuestions,
-        },
-        {
           id: 'bdd',
           title: '🗄️ Tes données dans les bases de données',
           desc: 'Où vont tes données quand tu crées un compte, ce qu’est une fuite, et ce que le RGPD te permet.',
@@ -66,6 +63,33 @@
           desc: 'Comment les pirates trouvent un mot de passe, et comment rendre ton compte imprenable.',
           Lesson: MdpLesson,
           questions: mdpQuestions,
+        },
+        {
+          id: 'appareil',
+          title: '🛡️ Mises à jour et antivirus',
+          desc: 'Pourquoi mettre à jour, ce que fait vraiment un antivirus, et s’il t’en faut un, gratuit ou payant.',
+          Lesson: AppareilLesson,
+          questions: appareilQuestions,
+        },
+      ],
+    },
+    {
+      title: 'Comment marche le numérique',
+      desc: 'Ce qui se passe derrière l’écran : internet, ton ordinateur, ton téléphone.',
+      modules: [
+        {
+          id: 'web',
+          title: '🌐 Comment fonctionne internet',
+          desc: 'Serveurs, DNS, HTTPS : ce qui se passe quand tu ouvres une page.',
+          Lesson: WebLesson,
+          questions: webQuestions,
+        },
+        {
+          id: 'os',
+          title: '💻 Windows, macOS, Linux, Android…',
+          desc: 'Ce qu’est un système d’exploitation, ce qui les distingue, et qui décide de ce que tu installes.',
+          Lesson: OsLesson,
+          questions: osQuestions,
         },
       ],
     },

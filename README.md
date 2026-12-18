@@ -46,6 +46,10 @@ Celles du module « Et l'IA dans tout ça ? » sont dans `src/data/ia-questions.
 
 Celles du module « L'IA, tes fichiers et tes e-mails » sont dans `src/data/donnees-questions.js` ; elles réutilisent les types `choice` et `sort`.
 
+Celles du module « Mises à jour et antivirus » sont dans `src/data/appareil-questions.js` ; elles réutilisent `choice`, `sort` et `verdict`.
+
+Celles du module « Windows, macOS, Linux, Android… » sont dans `src/data/os-questions.js` ; elles réutilisent `choice`, `order` et `sort`.
+
 Celles du module « Les bases du code » sont dans `src/data/code-questions.js` ; elles réutilisent `choice` (avec un champ `code` facultatif pour afficher du pseudo-code) et `sort`.
 
 Celles du module « Open source, failles et mises à jour » sont dans `src/data/libre-questions.js` ; elles réutilisent `choice`, `sort` et `order`.
