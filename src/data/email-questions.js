@@ -38,7 +38,7 @@ export const emailQuestions = [
     },
     zones: {
       from: { suspect: true, why: 'Le nom affiché dit « bpost », mais l’adresse se termine par bpost-colis-be.com, pas par bpost.be. Regarde toujours l’adresse, pas le nom.' },
-      greeting: { suspect: true, why: '« Cher client » : l’expéditeur ne connaît pas ton nom. Celui qui t’envoie un colis le connaît.' },
+      greeting: { suspect: false, why: '« Cher client » n’est pas un indice : beaucoup de vraies entreprises écrivent ainsi. Et un pirate peut aussi connaître ton nom.' },
       fees: { suspect: true, why: 'Un petit montant inattendu : le but n’est pas de te prendre 1,99 €, mais de récupérer ta carte bancaire.' },
       urgency: { suspect: true, why: 'Un délai très court et une menace servent à te faire agir sans réfléchir.' },
       link: { suspect: true, why: 'Survole le bouton : il mène vers bpost-colis-be.com, pas vers bpost.be.' },
@@ -65,7 +65,7 @@ export const emailQuestions = [
       ],
     },
     answer: 'legit',
-    explanation: 'Cet e-mail est légitime : il vient de accounts.google.com, il t’appelle par ton prénom, il ne demande ni mot de passe ni paiement, et le bouton mène à myaccount.google.com. Le réflexe le plus sûr reste quand même d’aller vérifier toi-même sur ton compte, sans cliquer.',
+    explanation: 'Cet e-mail est légitime : il vient de accounts.google.com, il ne demande ni mot de passe ni paiement, et le bouton mène à myaccount.google.com. Le réflexe le plus sûr reste quand même d’aller vérifier toi-même sur ton compte, sans cliquer.',
   },
   {
     type: 'spot',
